@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 320" role="img" aria-label="CICAD AFRICA">
+  <defs>
+    <linearGradient id="cicadGradDark" x1="70" y1="322" x2="330" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12547A"/>
+      <stop offset="100%" stop-color="#22E0D8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10,-10) scale(0.85)">
+    <path d="M 299.6 283.6 A 130 130 0 1 1 299.6 116.4" fill="none" stroke="url(#cicadGradDark)" stroke-width="46" stroke-linecap="round"/>
+    <line x1="299.6" y1="283.6" x2="155.5" y2="322.2" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="155.5" y1="322.2" x2="70" y2="200" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="70" y1="200" x2="155.5" y2="77.8" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="155.5" y1="77.8" x2="299.6" y2="116.4" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="299.6" y1="116.4" x2="350" y2="60" stroke="#22E0D8" stroke-width="3" stroke-dasharray="4,5"/>
+    <circle cx="299.6" cy="283.6" r="11" fill="#12547A"/>
+    <circle cx="155.5" cy="322.2" r="11" fill="#166B8C"/>
+    <circle cx="70" cy="200" r="12" fill="#1B8A9E"/>
+    <circle cx="155.5" cy="77.8" r="11" fill="#1FC0C4"/>
+    <circle cx="299.6" cy="116.4" r="11" fill="#22E0D8"/>
+    <rect x="343" y="53" width="14" height="14" fill="#22E0D8" transform="rotate(45 350 60)"/>
+  </g>
+  <text x="392" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="2" fill="#FFFFFF">CICAD <tspan font-weight="700" fill="#22E0D8">AFRICA</tspan></text>
+</svg>

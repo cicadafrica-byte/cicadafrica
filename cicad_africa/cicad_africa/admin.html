@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Solutions SaaS | CICAD AFRICA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+/* ── ADMIN LAYOUT ── */
+body{background:var(--gray-50);color:var(--ink)}
+.adm-header{
+  background:var(--ink);color:var(--white);
+  height:60px;display:flex;align-items:center;
+  padding:0 1.75rem;position:sticky;top:0;z-index:200;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.adm-header__logo{display:flex;align-items:center;gap:0.75rem}
+.adm-header__logo img{height:32px}
+.adm-header__title{font-size:var(--text-sm);color:rgba(255,255,255,.5);margin-left:1rem;padding-left:1rem;border-left:1px solid rgba(255,255,255,.15)}
+.adm-header__spacer{flex:1}
+.adm-header__user{font-size:var(--text-sm);color:rgba(255,255,255,.6);display:flex;align-items:center;gap:0.75rem}
+.adm-header__signout{font-size:var(--text-sm);color:rgba(255,255,255,.4);cursor:pointer;transition:color .15s;background:none;border:none;font-family:var(--font-body)}
+.adm-header__signout:hover{color:var(--white)}
+
+/* ── LOGIN SCREEN ── */
+.login-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink-2) 100%);padding:1.5rem;
+}
+.login-card{
+  background:var(--white);border-radius:var(--r-xl);padding:2.5rem;
+  max-width:420px;width:100%;box-shadow:var(--shadow-xl);
+}
+.login-card__logo{text-align:center;margin-bottom:1.75rem}
+.login-card__logo img{height:44px;margin:0 auto}
+.login-card__title{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;text-align:center;margin-bottom:0.375rem}
+.login-card__sub{font-size:var(--text-sm);color:var(--gray-500);text-align:center;margin-bottom:1.75rem}
+.login-error{font-size:var(--text-sm);color:var(--red);background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.2);border-radius:var(--r-sm);padding:0.625rem 1rem;margin-bottom:1rem;display:none}
+
+/* ── ADMIN BODY ── */
+.adm-body{display:flex;min-height:calc(100vh - 60px)}
+.adm-side{
+  width:220px;flex-shrink:0;background:var(--white);
+  border-right:1px solid var(--gray-200);padding:1.25rem 0;
+  position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;
+}
+.adm-side__group{font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;color:var(--gray-400);padding:0.875rem 1.25rem 0.375rem;text-transform:uppercase}
+.adm-nav-item{
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:var(--text-sm);font-weight:500;color:var(--gray-600);
+  padding:0.625rem 1.25rem;cursor:pointer;border:none;background:none;
+  width:100%;text-align:left;font-family:var(--font-body);
+  border-left:2px solid transparent;transition:all .15s;
+}
+.adm-nav-item:hover{color:var(--ink);background:var(--gray-50)}
+.adm-nav-item.active{color:var(--blue);background:var(--blue-subtle);border-left-color:var(--blue)}
+.adm-nav-item__icon{width:18px;height:18px;flex-shrink:0}
+.adm-main{flex:1;padding:2rem;min-width:0}
+
+/* ── TAB PANELS ── */
+.adm-tab{display:none}.adm-tab.active{display:block}
+
+/* ── PAGE HEADER ── */
+.page-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem}
+.page-hd__title{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700}
+.page-hd__sub{font-size:var(--text-sm);color:var(--gray-500);margin-top:0.25rem}
+
+/* ── STATS ROW ── */
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-lg);padding:1.25rem;box-shadow:var(--shadow-xs)}
+.stat-card__value{font-family:var(--font-display);font-size:var(--text-3xl);font-weight:800;color:var(--blue)}
+.stat-card__label{font-size:var(--text-xs);color:var(--gray-500);margin-top:0.25rem}
+
+/* ── TABLE ── */
+.tbl-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-xs)}
+.tbl-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--gray-200);flex-wrap:wrap;gap:0.75rem}
+.tbl-header__title{font-family:var(--font-display);font-size:var(--text-md);font-weight:700}
+.tbl-search{display:flex;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r-md);overflow:hidden;align-items:center}
+.tbl-search input{border:none;background:none;padding:0.5rem 0.875rem;font-size:var(--text-sm);font-family:var(--font-body);outline:none;width:200px;color:var(--ink)}
+.tbl-search input::placeholder{color:var(--gray-400)}
+table.atbl{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+table.atbl th{font-size:var(--text-xs);font-weight:700;letter-spacing:0.05em;color:var(--gray-500);padding:0.75rem 1.25rem;background:var(--gray-50);border-bottom:1px solid var(--gray-200);text-align:left;white-space:nowrap}
+table.atbl td{padding:0.875rem 1.25rem;border-bottom:1px solid var(--gray-100);vertical-align:middle;color:var(--ink)}
+table.atbl tr:last-child td{border-bottom:none}
+table.atbl tr:hover td{background:var(--gray-50)}
+.tbl-thumb{width:44px;height:36px;border-radius:6px;object-fit:cover;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:1.25rem;overflow:hidden;flex-shrink:0}
+.tbl-thumb img{width:100%;height:100%;object-fit:cover}
+.tbl-name{font-weight:600;color:var(--ink)}
+.tbl-sub{font-size:var(--text-xs);color:var(--gray-500);margin-top:0.125rem}
+.badge-cat{display:inline-block;font-size:var(--text-xs);font-weight:700;padding:0.2rem 0.625rem;border-radius:20px;background:var(--blue-subtle);color:var(--blue);border:1px solid var(--blue-border)}
+.badge-green{background:var(--green-subtle);color:var(--green);border-color:var(--green-border)}
+.badge-gray{background:var(--gray-100);color:var(--gray-600);border:1px solid var(--gray-200)}
+.price-cell{font-family:var(--font-display);font-weight:700;color:var(--ink)}
+.price-cell--free{color:var(--green)}
+.tbl-actions{display:flex;gap:0.5rem;align-items:center}
+.btn-edit{padding:0.375rem 0.75rem;border-radius:var(--r-sm);font-size:var(--text-xs);font-weight:600;color:var(--blue);border:1px solid var(--blue-border);background:var(--blue-subtle);cursor:pointer;font-family:var(--font-body);transition:all .15s}
+.btn-edit:hover{background:var(--blue);color:var(--white)}
+.btn-del{padding:0.375rem 0.75rem;border-radius:var(--r-sm);font-size:var(--text-xs);font-weight:600;color:var(--red);border:1px solid rgba(220,38,38,.2);background:rgba(220,38,38,.06);cursor:pointer;font-family:var(--font-body);transition:all .15s}
+.btn-del:hover{background:var(--red);color:var(--white)}
+.empty-state{text-align:center;padding:3rem;color:var(--gray-400)}
+.empty-state__icon{font-size:2.5rem;margin-bottom:0.75rem}
+.empty-state__text{font-size:var(--text-sm)}
+
+/* ── MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(10,15,30,.65);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex;animation:fadeIn .18s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--white);border-radius:var(--r-xl);
+  max-width:620px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow-xl);
+  animation:slideUp .22s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.modal__header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 1.5rem;border-bottom:1px solid var(--gray-200);
+  position:sticky;top:0;background:var(--white);z-index:1;
+}
+.modal__title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700}
+.modal__close{
+  width:32px;height:32px;border-radius:50%;border:none;background:var(--gray-100);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--gray-600);font-size:1.1rem;transition:background .15s;
+}
+.modal__close:hover{background:var(--gray-200)}
+.modal__body{padding:1.5rem}
+.modal__footer{
+  display:flex;justify-content:flex-end;gap:0.75rem;
+  padding:1.25rem 1.5rem;border-top:1px solid var(--gray-200);
+  position:sticky;bottom:0;background:var(--white);
+}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+/* Image upload box */
+.img-upload-box{
+  border:2px dashed var(--gray-300);border-radius:var(--r-lg);
+  height:110px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:border-color .2s,background .2s;flex-direction:column;gap:0.5rem;
+  overflow:hidden;position:relative;
+}
+.img-upload-box:hover{border-color:var(--blue);background:var(--blue-subtle)}
+.img-upload-box img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.img-upload-box__hint{font-size:var(--text-xs);color:var(--gray-500);text-align:center;z-index:1}
+.img-upload-box__icon{font-size:1.5rem;z-index:1}
+/* Feature list */
+.feat-list{border:1px solid var(--gray-200);border-radius:var(--r-md);overflow:hidden;margin-bottom:0.5rem}
+.feat-row{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border-bottom:1px solid var(--gray-100)}
+.feat-row:last-child{border-bottom:none}
+.feat-row input{border:none;flex:1;font-size:var(--text-sm);font-family:var(--font-body);outline:none;padding:0.25rem;color:var(--ink)}
+.feat-row input::placeholder{color:var(--gray-400)}
+.btn-feat-rm{background:none;border:none;color:var(--red);cursor:pointer;font-size:1rem;padding:0 0.25rem;line-height:1;opacity:0.7;transition:opacity .15s}
+.btn-feat-rm:hover{opacity:1}
+.btn-feat-add{width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--gray-200);padding:0.5rem 0.75rem;font-size:var(--text-xs);font-weight:600;color:var(--blue);cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;gap:0.375rem}
+.btn-feat-add:hover{background:var(--blue-subtle)}
+
+/* Progress bar for upload */
+.upload-bar-wrap{height:3px;background:var(--gray-200);border-radius:2px;overflow:hidden;display:none;margin-top:0.5rem}
+.upload-bar-fill{height:100%;background:var(--blue);border-radius:2px;width:0;transition:width .3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .adm-body{flex-direction:column}
+  .adm-side{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--gray-200);display:flex;overflow-x:auto;padding:0.5rem}
+  .adm-nav-item{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;padding:0.5rem 0.875rem}
+  .adm-nav-item.active{border-bottom-color:var(--blue);border-left:none}
+  .adm-main{padding:1.25rem}
+  .form-2col{grid-template-columns:1fr}
+  .tbl-search input{width:140px}
+  table.atbl th:nth-child(n+4),table.atbl td:nth-child(n+4){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN SCREEN ══════════ -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-card__logo">
+      <img src="assets/images/cicad-horizontal.svg" alt="CICAD AFRICA" style="height:64px;width:auto;margin:0 auto;display:block">
+    </div>
+    <h1 class="login-card__title">Espace Administration</h1>
+    <p class="login-card__sub">Connectez-vous pour gérer le catalogue CICAD AFRICA</p>
+    <div class="login-error" id="login-error"></div>
+    <div class="form-group">
+      <label class="form-label" for="login-email">Email</label>
+      <input class="form-control" type="email" id="login-email" placeholder="cicadafrica@gmail.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="login-pass">Mot de passe</label>
+      <input class="form-control" type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-submit" id="login-btn" onclick="doLogin()" style="width:100%;padding:0.9375rem;border-radius:var(--r-md);background:var(--blue);color:#fff;font-family:var(--font-display);font-size:var(--text-md);font-weight:700;border:none;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:0.5rem">
+      Se connecter
+    </button>
+    <p style="font-size:var(--text-xs);color:var(--gray-400);text-align:center;margin-top:1.25rem">
+      Utilisez l'email et le mot de passe créés dans Supabase Authentication
+    </p>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN APP ══════════ -->
+<div id="adm-app" style="display:none">
+  <header class="adm-header">
+    <div class="adm-header__logo">
+      <img src="assets/images/cicad-nav.svg" alt="CICAD AFRICA" height="40" width="auto" style="max-width:180px">
+      <span class="adm-header__title">Administration</span>
+    </div>
+    <div class="adm-header__spacer"></div>
+    <div class="adm-header__user">
+      <span id="adm-user-email">—</span>
+      <button class="adm-header__signout" onclick="doSignout()">Déconnexion →</button>
+    </div>
+  </header>
+
+  <div class="adm-body">
+    <!-- SIDEBAR -->
+    <aside class="adm-side">
+      <div class="adm-side__group">Tableau de bord</div>
+      <button class="adm-nav-item active" onclick="showTab('dash',this)" id="nav-dash">
+        <svg class="adm-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Vue d'ensemble
+      </button>
+      <div class="adm-side__group" style="margin-top:0.5rem">Catalogue</div>
+      <button class="adm-nav-item" onclick="showTab('outils',this)">
+        <svg class="adm-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        Solutions SaaS
+      </button>
+      <button class="adm-nav-item" onclick="showTab('formations',this)">
+        <svg class="adm-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Formations
+      </button>
+      <button class="adm-nav-item" onclick="showTab('testi',this)">
+        <i class="fi fi-rr-comment-alt adm-nav-item__icon" style="font-size:16px;line-height:1"></i>
+        Témoignages
+      </button>
+      <button class="adm-nav-item" onclick="showTab('stats',this)">
+        <i class="fi fi-rr-stats adm-nav-item__icon" style="font-size:16px;line-height:1"></i>
+        Chiffres clés
+      </button>
+      <div class="adm-side__group" style="margin-top:0.5rem">Site</div>
+      <a class="adm-nav-item" href="index.html" target="_blank">
+        <svg class="adm-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Voir le site →
+      </a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="adm-main">
+
+      <!-- ── DASHBOARD TAB ── -->
+      <div class="adm-tab active" id="tab-dash">
+        <div class="page-hd">
+          <div>
+            <div class="page-hd__title">Vue d'ensemble</div>
+            <div class="page-hd__sub">Bienvenue dans l'espace d'administration CICAD AFRICA</div>
+          </div>
+        </div>
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-outils">—</div>
+            <div class="stat-card__label">SaaS en ligne</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-draft">—</div>
+            <div class="stat-card__label">Bientôt disponibles</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-formations">—</div>
+            <div class="stat-card__label">Formations</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value" id="stat-free">—</div>
+            <div class="stat-card__label">Brouillons</div>
+          </div>
+        </div>
+        <!-- Recent items table -->
+        <div class="tbl-wrap">
+          <div class="tbl-header"><span class="tbl-header__title">SaaS récents</span></div>
+          <table class="atbl"><thead><tr><th>SaaS</th><th>Catégorie</th><th>Lien</th><th>Statut</th></tr></thead>
+          <tbody id="dash-recent"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ── OUTILS TAB ── -->
+      <div class="adm-tab" id="tab-outils">
+        <div class="page-hd">
+          <div>
+            <div class="page-hd__title">Solutions SaaS</div>
+            <div class="page-hd__sub">Ajoutez vos plateformes SaaS : elles s'affichent sur le site avec le lien que vous renseignez</div>
+          </div>
+          <button class="btn btn--primary btn--sm" onclick="openModal()">+ Ajouter un SaaS</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-header">
+            <span class="tbl-header__title" id="tbl-count">Chargement…</span>
+            <div class="tbl-search">
+              <input type="text" id="search-outils" placeholder="Rechercher…" oninput="renderOutilsTable()">
+            </div>
+          </div>
+          <table class="atbl">
+            <thead><tr><th>Aperçu</th><th>Nom</th><th>Catégorie</th><th>Lien</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="outils-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── FORMATIONS TAB ── -->
+      <div class="adm-tab" id="tab-formations">
+        <div class="page-hd">
+          <div>
+            <div class="page-hd__title">Formations</div>
+            <div class="page-hd__sub">Formations dispensées par CICAD AFRICA — elles s'affichent sur le site (statut « Publiée »). Sans lien avec votre parcours personnel.</div>
+          </div>
+          <button class="btn btn--primary btn--sm" onclick="openFormationModal()">+ Ajouter une formation</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-header"><span class="tbl-header__title" id="formations-count">Chargement…</span></div>
+          <table class="atbl">
+            <thead><tr><th>Titre</th><th>Niveau</th><th>Durée</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="formations-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── TÉMOIGNAGES TAB ── -->
+      <div class="adm-tab" id="tab-testi">
+        <div class="page-hd">
+          <div>
+            <div class="page-hd__title">Témoignages</div>
+            <div class="page-hd__sub">Avis réels de vos clients. La section n'apparaît sur le site que s'il y a au moins un témoignage « Publié ».</div>
+          </div>
+          <button class="btn btn--primary btn--sm" onclick="openTestiModal()">+ Ajouter un témoignage</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-header"><span class="tbl-header__title" id="testi-count">Chargement…</span></div>
+          <table class="atbl">
+            <thead><tr><th>Auteur</th><th>Témoignage</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="testi-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── CHIFFRES CLÉS TAB ── -->
+      <div class="adm-tab" id="tab-stats">
+        <div class="page-hd">
+          <div>
+            <div class="page-hd__title">Chiffres clés</div>
+            <div class="page-hd__sub">Les chiffres de la bande sombre sous l'accueil (de 2 à 6 recommandés). N'indiquez que des chiffres que vous pouvez justifier.</div>
+          </div>
+          <button class="btn btn--primary btn--sm" onclick="openStatModal()">+ Ajouter un chiffre</button>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-header"><span class="tbl-header__title" id="stats-count">Chargement…</span></div>
+          <table class="atbl">
+            <thead><tr><th>Chiffre</th><th>Libellé</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="stats-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══════════ OUTIL MODAL ══════════ -->
+<div class="modal-overlay" id="outil-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title" id="modal-title">Ajouter un SaaS</h2>
+      <button class="modal__close" onclick="closeModal()" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal__body">
+      <input type="hidden" id="outil-id">
+      <!-- Image -->
+      <div class="form-group">
+        <label class="form-label">Image de présentation</label>
+        <div class="img-upload-box" id="img-upload-box" onclick="document.getElementById('img-file').click()" title="Cliquez pour importer une image">
+          <span class="img-upload-box__icon">📷</span>
+          <span class="img-upload-box__hint">Cliquez pour importer<br>JPG, PNG, WebP — max 2 MB</span>
+        </div>
+        <div class="upload-bar-wrap" id="upload-bar-wrap">
+          <div class="upload-bar-fill" id="upload-bar-fill"></div>
+        </div>
+        <input type="file" id="img-file" accept="image/*" style="display:none" onchange="handleImgUpload(event)">
+        <input type="hidden" id="img-url">
+      </div>
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label" for="outil-name">Nom du SaaS *</label>
+          <input class="form-control" type="text" id="outil-name" placeholder="Nom de la plateforme">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="outil-emoji">Icône (si pas d'image)</label>
+          <select class="form-control" id="outil-emoji">
+            <option value="fi-rr-cloud">Cloud / Plateforme</option>
+            <option value="fi-rr-graduation-cap">Éducation / Écoles</option>
+            <option value="fi-rr-receipt">Facturation</option>
+            <option value="fi-rr-calculator">Comptabilité</option>
+            <option value="fi-rr-users">Ressources humaines</option>
+            <option value="fi-rr-box">Stock</option>
+            <option value="fi-rr-dashboard">Tableau de bord</option>
+            <option value="fi-rr-building">Immobilier</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label" for="outil-cat">Catégorie</label>
+          <select class="form-control" id="outil-cat">
+            <option>Gestion en ligne</option>
+            <option>Éducation</option>
+            <option>Comptabilité</option>
+            <option>Facturation</option>
+            <option>Ressources humaines</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="outil-status">Statut</label>
+          <select class="form-control" id="outil-status">
+            <option value="live">En ligne (bouton d'accès actif)</option>
+            <option value="soon">Bientôt disponible</option>
+            <option value="draft">Brouillon (masqué)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="outil-desc">Description</label>
+        <textarea class="form-control" id="outil-desc" placeholder="À quoi sert ce SaaS, pour qui ?" style="min-height:80px"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="outil-url">Lien du SaaS</label>
+        <input class="form-control" type="url" id="outil-url" placeholder="https://mon-saas.netlify.app">
+        <div style="font-size:.75rem;color:var(--gray-500);margin-top:.375rem">Le bouton « Accéder à la plateforme » apparaît sur le site dès que ce lien est renseigné et que le statut est « En ligne ».</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Points forts (4 maximum affichés)</label>
+        <div class="feat-list" id="feat-list"></div>
+        <button class="btn-feat-add" onclick="addFeat()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter une fonctionnalité
+        </button>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost btn--sm" onclick="closeModal()">Annuler</button>
+      <button class="btn btn--primary btn--sm" id="save-btn" onclick="saveOutil()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FORMATION MODAL ══════════ -->
+<div class="modal-overlay" id="formation-modal" onclick="if(event.target===this)closeFormationModal()">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title" id="fm-title">Ajouter une formation</h2>
+      <button class="modal__close" onclick="closeFormationModal()" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal__body">
+      <input type="hidden" id="fm-id">
+      <div class="form-group">
+        <label class="form-label" for="fm-name">Titre de la formation *</label>
+        <input class="form-control" type="text" id="fm-name" placeholder="Ex: Excel Avancé & Automatisation VBA">
+      </div>
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label" for="fm-level">Niveau</label>
+          <select class="form-control" id="fm-level">
+            <option>Débutant</option>
+            <option>Débutant → Avancé</option>
+            <option>Intermédiaire</option>
+            <option>Avancé</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fm-duration">Durée</label>
+          <input class="form-control" type="text" id="fm-duration" placeholder="Ex: 40 heures">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fm-desc">Description</label>
+        <textarea class="form-control" id="fm-desc" placeholder="Décrivez la formation…" style="min-height:80px"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fm-status">Statut</label>
+        <select class="form-control" id="fm-status">
+          <option value="published">Publiée</option>
+          <option value="draft">Brouillon</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Objectifs pédagogiques</label>
+        <div class="feat-list" id="fm-obj-list"></div>
+        <button class="btn-feat-add" onclick="addFmObj()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter un objectif
+        </button>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost btn--sm" onclick="closeFormationModal()">Annuler</button>
+      <button class="btn btn--primary btn--sm" onclick="saveFormation()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TÉMOIGNAGE MODAL ══════════ -->
+<div class="modal-overlay" id="testi-modal" onclick="if(event.target===this)closeTestiModal()">
+  <div class="modal">
+    <div class="modal__header">
+      <h2 class="modal__title" id="testi-modal-title">Ajouter un témoignage</h2>
+      <button class="modal__close" onclick="closeTestiModal()" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal__body">
+      <input type="hidden" id="testi-id">
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label" for="testi-name">Nom *</label>
+          <input class="form-control" type="text" id="testi-name" placeholder="Prénom Nom">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="testi-role">Fonction</label>
+          <input class="form-control" type="text" id="testi-role" placeholder="Ex : Directeur administratif">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="testi-company">Entreprise / organisation</label>
+        <input class="form-control" type="text" id="testi-company" placeholder="Nom de la structure">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="testi-quote">Témoignage *</label>
+        <textarea class="form-control" id="testi-quote" placeholder="Les mots du client, avec son accord…" style="min-height:110px"></textarea>
+      </div>
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label" for="testi-rating">Étoiles</label>
+          <select class="form-control" id="testi-rating">
+            <option value="0">Sans étoiles</option>
+            <option value="5">5 / 5</option>
+            <option value="4">4 / 5</option>
+            <option value="3">3 / 5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="testi-status">Statut</label>
+          <select class="form-control" id="testi-status">
+            <option value="published">Publié</option>
+            <option value="draft">Brouillon (masqué)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Photo (facultatif)</label>
+        <div class="img-upload-box" id="testi-photo-box" onclick="document.getElementById('testi-photo-file').click()" style="height:90px">
+          <span class="img-upload-box__icon"><i class="fi fi-rr-camera"></i></span>
+          <span class="img-upload-box__hint">Cliquez pour importer — sans photo, ses initiales s'affichent</span>
+        </div>
+        <input type="file" id="testi-photo-file" accept="image/*" style="display:none" onchange="handleTestiPhoto(event)">
+        <input type="hidden" id="testi-photo-url">
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost btn--sm" onclick="closeTestiModal()">Annuler</button>
+      <button class="btn btn--primary btn--sm" id="testi-save-btn" onclick="saveTesti()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CHIFFRE CLÉ MODAL ══════════ -->
+<div class="modal-overlay" id="stat-modal" onclick="if(event.target===this)closeStatModal()">
+  <div class="modal" style="max-width:480px">
+    <div class="modal__header">
+      <h2 class="modal__title" id="stat-modal-title">Ajouter un chiffre</h2>
+      <button class="modal__close" onclick="closeStatModal()" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal__body">
+      <input type="hidden" id="stat-id">
+      <div class="form-2col">
+        <div class="form-group">
+          <label class="form-label" for="stat-value">Valeur *</label>
+          <input class="form-control" type="number" id="stat-value" placeholder="Ex : 12" min="0" step="any">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="stat-suffix">Suffixe</label>
+          <select class="form-control" id="stat-suffix">
+            <option value="">Aucun</option>
+            <option value="+">+ (ex : 50+)</option>
+            <option value="%">%</option>
+            <option value="k">k (milliers)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="stat-label">Libellé *</label>
+        <input class="form-control" type="text" id="stat-label" placeholder="Ex : Entreprises accompagnées">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="stat-status">Statut</label>
+        <select class="form-control" id="stat-status">
+          <option value="published">Affiché sur le site</option>
+          <option value="draft">Masqué</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost btn--sm" onclick="closeStatModal()">Annuler</button>
+      <button class="btn btn--primary btn--sm" onclick="saveStat()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+/* ════════════════════════════════
+   CONFIG SUPABASE
+   Remplacer après setup Supabase
+════════════════════════════════ */
+const SB_URL = 'https://npiqozxpggclaxwbskth';
+const SB_KEY = 'sb_publishable_zf1nOzG0wOyM1uSlMMRlsg_8dEoWQk1';
+
+let sb = null, currentUser = null;
+let allOutils = [], allFormations = [];
+let pendingImg = null;
+
+try {
+  if (SB_URL !== 'https://npiqozxpggclaxwbskth') {
+    sb = supabase.createClient(SB_URL, SB_KEY);
+  }
+} catch(e) { console.warn('Supabase non configuré.'); }
+
+/* ════════════ AUTH ════════════ */
+async function doLogin() {
+  if (!sb) {
+    showLocalMode();
+    return;
+  }
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  const btn   = document.getElementById('login-btn');
+  errEl.style.display = 'none';
+  btn.textContent = 'Connexion…'; btn.disabled = true;
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+    if (error) throw error;
+    currentUser = data.user;
+    showApp();
+  } catch(e) {
+    errEl.textContent = e.message || 'Email ou mot de passe incorrect.';
+    errEl.style.display = 'block';
+    btn.textContent = 'Se connecter'; btn.disabled = false;
+  }
+}
+
+function showLocalMode() {
+  // Mode local sans Supabase — localStorage
+  document.getElementById('adm-user-email').textContent = 'Mode local';
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('adm-app').style.display = 'block';
+  loadData();
+}
+
+async function doSignout() {
+  if (sb) await sb.auth.signOut();
+  location.reload();
+}
+
+async function checkSession() {
+  if (!sb) {
+    // Pas de supabase → vérifier si on a un mdp local
+    const saved = localStorage.getItem('cicad_adm_auth');
+    if (saved === 'ok') { showApp(); return; }
+    document.getElementById('login-screen').style.display = 'flex';
+    return;
+  }
+  const { data } = await sb.auth.getSession();
+  if (data?.session?.user) {
+    currentUser = data.session.user;
+    showApp();
+  } else {
+    document.getElementById('login-screen').style.display = 'flex';
+  }
+}
+
+function showApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('adm-app').style.display = 'block';
+  if (currentUser) document.getElementById('adm-user-email').textContent = currentUser.email;
+  loadData();
+}
+
+/* ════════════ DATA LOADING ════════════ */
+async function loadData() {
+  await Promise.all([loadOutils(), loadFormations(), loadTesti(), loadStats()]);
+  renderDash();
+}
+
+async function loadOutils() {
+  if (sb) {
+    const { data } = await sb.from('saas').select('*').order('sort_order');
+    allOutils = data || [];
+  } else {
+    // Fallback localStorage
+    try { allOutils = JSON.parse(localStorage.getItem('cicad_saas') || '[]'); } catch(e) { allOutils = []; }
+    if (!allOutils.length) allOutils = getDefaultOutils();
+  }
+  renderOutilsTable();
+}
+
+async function loadFormations() {
+  if (sb) {
+    const { data } = await sb.from('cabinet_formations').select('*').order('sort_order');
+    allFormations = data || [];
+  } else {
+    try { allFormations = JSON.parse(localStorage.getItem('cicad_cabinet_formations') || '[]'); } catch(e) { allFormations = []; }
+    if (!allFormations.length) allFormations = JSON.parse('[{"id": 1, "name": "Excel Avancé & Automatisation VBA", "level": "Débutant → Avancé", "duration": "40 heures", "description": "Maîtrisez Excel de A à Z : formules avancées, TCD, macros et développement VBA pour automatiser vos processus comptables et financiers.", "objectives": ["Formules matricielles et fonctions avancées", "Tableaux croisés dynamiques et Power Query", "Développement de macros et UserForms VBA", "Création de tableaux de bord interactifs"], "status": "published", "sort_order": 1}, {"id": 2, "name": "Comptabilité SYSCOHADA Pratique", "level": "Intermédiaire", "duration": "32 heures", "description": "Formation complète en comptabilité générale conforme aux normes SYSCOHADA révisé : saisie, états financiers et clôture annuelle.", "objectives": ["Plan comptable SYSCOHADA révisé", "Saisie, journaux et grand livre", "Bilan, compte de résultat et TAFIRE", "Clôture et révision comptable"], "status": "published", "sort_order": 2}, {"id": 3, "name": "Fiscalité Pratique au Bénin", "level": "Intermédiaire", "duration": "24 heures", "description": "Maîtrisez les obligations fiscales béninoises : TVA, IS, IR, charges sociales et déclarations e-services DGI Bénin.", "objectives": ["Régimes fiscaux et obligations déclaratives", "TVA, IS, IR et retenues à la source", "Charges sociales CNSS et IPTS", "Déclarations via e-services DGI"], "status": "published", "sort_order": 3}, {"id": 4, "name": "Analyse Financière & Tableaux de bord", "level": "Avancé", "duration": "28 heures", "description": "Transformez vos données comptables en indicateurs de pilotage, ratios financiers et tableaux de bord.", "objectives": ["Analyse des ratios de performance", "Diagnostic financier complet", "Tableaux de bord Excel dynamiques", "Prévisions de trésorerie et BFR"], "status": "published", "sort_order": 4}, {"id": 5, "name": "Digitalisation & Automatisation Comptable", "level": "Intermédiaire", "duration": "20 heures", "description": "Automatisez vos tâches répétitives et digitalisez vos flux comptables avec des outils de gestion adaptés.", "objectives": ["Automatisation des reportings Excel", "Génération automatique de PDF", "Digitalisation des processus comptables", "Déploiement d’outils de gestion VBA"], "status": "published", "sort_order": 5}, {"id": 6, "name": "Sage 100 Comptabilité", "level": "Débutant → Avancé", "duration": "36 heures", "description": "Formation complète sur Sage 100 : paramétrage, saisie, traitements périodiques, états légaux et clôture.", "objectives": ["Paramétrage et plan comptable", "Saisie et traitements comptables", "États légaux et tableaux de bord", "Clôture et révision sous Sage"], "status": "published", "sort_order": 6}]');
+  }
+  renderFormationsTable();
+}
+
+function saveLocal() {
+  localStorage.setItem('cicad_saas', JSON.stringify(allOutils));
+  localStorage.setItem('cicad_cabinet_formations', JSON.stringify(allFormations));
+}
+
+/* ════════════ DASHBOARD ════════════ */
+function renderDash() {
+  const pub   = allOutils.filter(o => o.status === 'live').length;
+  const draft = allOutils.filter(o => o.status === 'soon').length;
+  const free  = allOutils.filter(o => o.status === 'draft').length;
+  document.getElementById('stat-outils').textContent     = pub;
+  document.getElementById('stat-draft').textContent      = draft;
+  document.getElementById('stat-formations').textContent = allFormations.length;
+  document.getElementById('stat-free').textContent       = free;
+  // Recent 5
+  const recent = [...allOutils].slice(0, 5);
+  document.getElementById('dash-recent').innerHTML = recent.length
+    ? recent.map(o => `
+      <tr>
+        <td><div style="display:flex;align-items:center;gap:0.75rem">
+          <div class="tbl-thumb">${o.image_url ? `<img src="${o.image_url}" alt="">` : `<i class="fi ${o.icon || 'fi-rr-cloud'}"></i>`}</div>
+          <div class="tbl-name">${o.name}</div>
+        </div></td>
+        <td><span class="badge-cat">${o.cat || '—'}</span></td>
+        <td>${o.link ? `<a href="${o.link}" target="_blank" rel="noopener" style="color:var(--blue);font-size:.8125rem">Ouvrir ↗</a>` : '<span style="color:var(--gray-400);font-size:.8125rem">— à renseigner</span>'}</td>
+        <td><span class="badge-cat ${o.status === 'live' ? 'badge-green' : 'badge-gray'}">${o.status === 'live' ? 'En ligne' : (o.status === 'soon' ? 'Bientôt' : 'Brouillon')}</span></td>
+      </tr>`).join('')
+    : '<tr><td colspan="4" class="empty-state"><div class="empty-state__icon">📦</div><div class="empty-state__text">Aucun SaaS pour le moment</div></td></tr>';
+}
+
+/* ════════════ OUTILS TABLE ════════════ */
+function renderOutilsTable() {
+  const q = (document.getElementById('search-outils')?.value || '').toLowerCase();
+  const list = allOutils.filter(o => !q || o.name.toLowerCase().includes(q) || (o.cat || '').toLowerCase().includes(q));
+  document.getElementById('tbl-count').textContent = `${allOutils.length} SaaS`;
+  const tbody = document.getElementById('outils-tbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-state__icon">🔍</div><div class="empty-state__text">Aucun résultat</div></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(o => `
+    <tr>
+      <td><div class="tbl-thumb">${o.image_url ? `<img src="${o.image_url}" alt="${o.name}">` : (`<i class="fi ${o.icon || 'fi-rr-cloud'}"></i>`)}</div></td>
+      <td>
+        <div class="tbl-name">${o.name}</div>
+        <div class="tbl-sub">${(o.description || '').substring(0, 55)}${o.description && o.description.length > 55 ? '…' : ''}</div>
+      </td>
+      <td><span class="badge-cat">${o.cat || '—'}</span></td>
+      <td>${o.link ? `<a href="${o.link}" target="_blank" rel="noopener" style="color:var(--blue);font-size:.8125rem">Ouvrir ↗</a>` : '<span style="color:var(--gray-400);font-size:.8125rem">— à renseigner</span>'}</td>
+      <td><span class="badge-cat ${o.status === 'live' ? 'badge-green' : 'badge-gray'}">${o.status === 'live' ? 'En ligne' : (o.status === 'soon' ? 'Bientôt' : 'Brouillon')}</span></td>
+      <td><div class="tbl-actions">
+        <button class="btn-edit" onclick="openModal(${o.id})">Modifier</button>
+        <button class="btn-del" onclick="deleteOutil(${o.id})">Supprimer</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+/* ════════════ OUTIL MODAL ════════════ */
+function openModal(id) {
+  pendingImg = null;
+  const o = id ? allOutils.find(x => x.id === id) : null;
+  document.getElementById('modal-title').textContent = id ? 'Modifier le SaaS' : 'Ajouter un SaaS';
+  document.getElementById('outil-id').value    = id || '';
+  document.getElementById('outil-name').value  = o?.name || '';
+  document.getElementById('outil-emoji').value = o?.icon || 'fi-rr-cloud';
+  document.getElementById('outil-cat').value   = o?.cat || 'Gestion en ligne';
+  document.getElementById('outil-desc').value  = o?.description || '';
+  document.getElementById('outil-url').value   = o?.link || '';
+  document.getElementById('outil-status').value= o?.status || 'soon';
+  document.getElementById('img-url').value     = o?.image_url || '';
+  const box = document.getElementById('img-upload-box');
+  box.innerHTML = o?.image_url
+    ? `<img src="${o.image_url}" alt="">`
+    : `<span class="img-upload-box__icon">📷</span><span class="img-upload-box__hint">Cliquez pour importer<br>JPG, PNG, WebP — max 2 MB</span>`;
+  box.onclick = () => document.getElementById('img-file').click();
+  // Features
+  const feats = Array.isArray(o?.features) ? o.features : (o?.features ? JSON.parse(o.features) : []);
+  setFeats(feats);
+  document.getElementById('outil-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('outil-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function setFeats(feats) {
+  const list = document.getElementById('feat-list');
+  list.innerHTML = feats.map(f => `
+    <div class="feat-row">
+      <input type="text" value="${f.replace(/"/g,'&quot;')}" placeholder="Fonctionnalité…">
+      <button class="btn-feat-rm" onclick="this.parentElement.remove()" aria-label="Supprimer">✕</button>
+    </div>`).join('');
+}
+
+function addFeat() {
+  const list = document.getElementById('feat-list');
+  const row = document.createElement('div');
+  row.className = 'feat-row';
+  row.innerHTML = `<input type="text" placeholder="Fonctionnalité…"><button class="btn-feat-rm" onclick="this.parentElement.remove()" aria-label="Supprimer">✕</button>`;
+  list.appendChild(row);
+  row.querySelector('input').focus();
+}
+
+function getFeats() {
+  return [...document.querySelectorAll('#feat-list .feat-row input')].map(i => i.value.trim()).filter(Boolean);
+}
+
+async function handleImgUpload(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('Image trop grande (max 2 MB)', 'err'); return; }
+  pendingImg = file;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const box = document.getElementById('img-upload-box');
+    box.innerHTML = `<img src="${e.target.result}" alt="">`;
+    box.onclick = () => document.getElementById('img-file').click();
+  };
+  reader.readAsDataURL(file);
+}
+
+async function uploadImg(file, folder) {
+  if (!sb) return null;
+  const wrap = document.getElementById('upload-bar-wrap');
+  const bar  = document.getElementById('upload-bar-fill');
+  wrap.style.display = 'block'; bar.style.width = '30%';
+  const ext  = file.name.split('.').pop();
+  const path = `${folder || 'saas'}/${Date.now()}.${ext}`;
+  const { error } = await sb.storage.from('portfolio-assets').upload(path, file, { upsert: true });
+  bar.style.width = '90%';
+  if (error) { wrap.style.display = 'none'; return null; }
+  const { data: ud } = sb.storage.from('portfolio-assets').getPublicUrl(path);
+  setTimeout(() => { wrap.style.display = 'none'; bar.style.width = '0'; }, 600);
+  return ud.publicUrl;
+}
+
+async function saveOutil() {
+  const name = document.getElementById('outil-name').value.trim();
+  if (!name) { showToast('Le nom est obligatoire.', 'err'); return; }
+  const btn = document.getElementById('save-btn');
+  btn.textContent = 'Enregistrement…'; btn.disabled = true;
+
+  let imageUrl = document.getElementById('img-url').value;
+  if (pendingImg) {
+    const uploaded = await uploadImg(pendingImg);
+    if (uploaded) imageUrl = uploaded;
+  }
+
+  const id = document.getElementById('outil-id').value;
+  const payload = {
+    name,
+    icon:        document.getElementById('outil-emoji').value || 'fi-rr-cloud',
+    cat:         document.getElementById('outil-cat').value,
+    description: document.getElementById('outil-desc').value.trim(),
+    link:        document.getElementById('outil-url').value.trim(),
+    status:      document.getElementById('outil-status').value,
+    image_url:   imageUrl,
+    features:    getFeats(),
+    sort_order:  id ? (allOutils.find(o => o.id == id)?.sort_order || allOutils.length + 1) : allOutils.length + 1,
+  };
+
+  try {
+    if (sb) {
+      let err;
+      if (id) { ({ error: err } = await sb.from('saas').update(payload).eq('id', id)); }
+      else     { ({ error: err } = await sb.from('saas').insert([payload])); }
+      if (err) throw err;
+    } else {
+      // localStorage
+      if (id) {
+        const idx = allOutils.findIndex(o => o.id == id);
+        if (idx >= 0) allOutils[idx] = { ...allOutils[idx], ...payload };
+      } else {
+        allOutils.push({ id: Date.now(), ...payload });
+      }
+      saveLocal();
+    }
+    closeModal();
+    await loadOutils();
+    renderDash();
+    showToast('SaaS enregistré avec succès !', 'ok');
+  } catch(e) {
+    showToast('Erreur : ' + e.message, 'err');
+  }
+  btn.textContent = 'Enregistrer'; btn.disabled = false;
+  pendingImg = null;
+}
+
+async function deleteOutil(id) {
+  if (!confirm('Supprimer ce SaaS définitivement ?')) return;
+  if (sb) {
+    await sb.from('saas').delete().eq('id', id);
+  } else {
+    allOutils = allOutils.filter(o => o.id !== id);
+    saveLocal();
+  }
+  await loadOutils();
+  renderDash();
+  showToast('SaaS supprimé.', 'ok');
+}
+
+/* ════════════ FORMATIONS ════════════ */
+function renderFormationsTable() {
+  document.getElementById('formations-count').textContent = `${allFormations.length} formation${allFormations.length>1?'s':''}`;
+  const tbody = document.getElementById('formations-tbody');
+  if (!allFormations.length) {
+    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="empty-state__icon">🎓</div><div class="empty-state__text">Aucune formation</div></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = allFormations.map(f => `
+    <tr>
+      <td><div class="tbl-name">${f.name || f.title || ''}</div><div class="tbl-sub">${(f.description || '').substring(0,50)}…</div></td>
+      <td><span class="badge-cat">${f.level || '—'}</span></td>
+      <td>${f.duration || '—'}</td>
+      <td><span class="badge-cat ${f.status === 'published' ? 'badge-green' : 'badge-gray'}">${f.status === 'published' ? 'Publiée' : 'Brouillon'}</span></td>
+      <td><div class="tbl-actions">
+        <button class="btn-edit" onclick="openFormationModal(${f.id})">Modifier</button>
+        <button class="btn-del" onclick="deleteFormation(${f.id})">Supprimer</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function openFormationModal(id) {
+  const f = id ? allFormations.find(x => x.id === id) : null;
+  document.getElementById('fm-title').textContent = id ? 'Modifier la formation' : 'Ajouter une formation';
+  document.getElementById('fm-id').value       = id || '';
+  document.getElementById('fm-name').value     = f?.name || f?.title || '';
+  document.getElementById('fm-level').value    = f?.level || 'Intermédiaire';
+  document.getElementById('fm-duration').value = f?.duration || '';
+  document.getElementById('fm-desc').value     = f?.description || '';
+  document.getElementById('fm-status').value   = f?.status || 'published';
+  const objs = Array.isArray(f?.objectives) ? f.objectives : [];
+  const list = document.getElementById('fm-obj-list');
+  list.innerHTML = objs.map(o => `
+    <div class="feat-row">
+      <input type="text" value="${o.replace(/"/g,'&quot;')}" placeholder="Objectif…">
+      <button class="btn-feat-rm" onclick="this.parentElement.remove()">✕</button>
+    </div>`).join('');
+  document.getElementById('formation-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFormationModal() {
+  document.getElementById('formation-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function addFmObj() {
+  const list = document.getElementById('fm-obj-list');
+  const row = document.createElement('div');
+  row.className = 'feat-row';
+  row.innerHTML = `<input type="text" placeholder="Objectif pédagogique…"><button class="btn-feat-rm" onclick="this.parentElement.remove()">✕</button>`;
+  list.appendChild(row);
+  row.querySelector('input').focus();
+}
+
+async function saveFormation() {
+  const name = document.getElementById('fm-name').value.trim();
+  if (!name) { showToast('Le titre est obligatoire.', 'err'); return; }
+  const id = document.getElementById('fm-id').value;
+  const objectives = [...document.querySelectorAll('#fm-obj-list .feat-row input')].map(i => i.value.trim()).filter(Boolean);
+  const payload = {
+    name,
+    level:       document.getElementById('fm-level').value,
+    duration:    document.getElementById('fm-duration').value.trim(),
+    description: document.getElementById('fm-desc').value.trim(),
+    status:      document.getElementById('fm-status').value,
+    objectives,
+    sort_order:  id ? (allFormations.find(f => f.id == id)?.sort_order || allFormations.length + 1) : allFormations.length + 1,
+  };
+  try {
+    if (sb) {
+      let err;
+      if (id) { ({ error: err } = await sb.from('cabinet_formations').update(payload).eq('id', id)); }
+      else     { ({ error: err } = await sb.from('cabinet_formations').insert([payload])); }
+      if (err) throw err;
+    } else {
+      if (id) {
+        const idx = allFormations.findIndex(f => f.id == id);
+        if (idx >= 0) allFormations[idx] = { ...allFormations[idx], ...payload };
+      } else {
+        allFormations.push({ id: Date.now(), ...payload });
+      }
+      saveLocal();
+    }
+    closeFormationModal();
+    await loadFormations();
+    renderDash();
+    showToast('Formation enregistrée !', 'ok');
+  } catch(e) {
+    showToast('Erreur : ' + e.message, 'err');
+  }
+}
+
+async function deleteFormation(id) {
+  if (!confirm('Supprimer cette formation ?')) return;
+  if (sb) {
+    await sb.from('cabinet_formations').delete().eq('id', id);
+  } else {
+    allFormations = allFormations.filter(f => f.id !== id);
+    saveLocal();
+  }
+  await loadFormations();
+  renderDash();
+  showToast('Formation supprimée.', 'ok');
+}
+
+/* ════════════ TÉMOIGNAGES ════════════ */
+var allTesti = [], pendingTestiImg = null;
+
+function escA(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function tableMissing(err, table) {
+  showToast('Table « ' + table + ' » introuvable : exécutez supabase_saas.sql dans Supabase.', 'err');
+}
+
+async function loadTesti() {
+  if (sb) {
+    const res = await sb.from('cabinet_temoignages').select('*').order('sort_order');
+    if (res.error) tableMissing(res.error, 'cabinet_temoignages');
+    allTesti = res.data || [];
+  } else {
+    try { allTesti = JSON.parse(localStorage.getItem('cicad_temoignages') || '[]'); } catch(e) { allTesti = []; }
+  }
+  renderTestiTable();
+}
+
+function renderTestiTable() {
+  document.getElementById('testi-count').textContent = allTesti.length + ' témoignage' + (allTesti.length > 1 ? 's' : '');
+  const tb = document.getElementById('testi-tbody');
+  if (!allTesti.length) {
+    tb.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-state__icon"><i class="fi fi-rr-comment-alt"></i></div><div class="empty-state__text">Aucun témoignage pour le moment — la section est masquée sur le site.</div></div></td></tr>';
+    return;
+  }
+  tb.innerHTML = allTesti.map(t => `
+    <tr>
+      <td><div class="tbl-name">${escA(t.name)}</div><div class="tbl-sub">${escA([t.role, t.company].filter(Boolean).join(' · '))}</div></td>
+      <td><div class="tbl-sub" style="max-width:340px">${escA((t.quote || '').substring(0, 90))}${(t.quote || '').length > 90 ? '…' : ''}</div></td>
+      <td><span class="badge-cat ${t.status === 'published' ? 'badge-green' : 'badge-gray'}">${t.status === 'published' ? 'Publié' : 'Brouillon'}</span></td>
+      <td><div class="tbl-actions">
+        <button class="btn-edit" onclick="openTestiModal(${t.id})">Modifier</button>
+        <button class="btn-del" onclick="deleteTesti(${t.id})">Supprimer</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function openTestiModal(id) {
+  pendingTestiImg = null;
+  const t = id ? allTesti.find(x => x.id == id) : null;
+  document.getElementById('testi-modal-title').textContent = id ? 'Modifier le témoignage' : 'Ajouter un témoignage';
+  document.getElementById('testi-id').value      = id || '';
+  document.getElementById('testi-name').value    = t?.name || '';
+  document.getElementById('testi-role').value    = t?.role || '';
+  document.getElementById('testi-company').value = t?.company || '';
+  document.getElementById('testi-quote').value   = t?.quote || '';
+  document.getElementById('testi-rating').value  = String(t?.rating ?? 0);
+  document.getElementById('testi-status').value  = t?.status || 'published';
+  document.getElementById('testi-photo-url').value = t?.photo_url || '';
+  const box = document.getElementById('testi-photo-box');
+  box.innerHTML = t?.photo_url
+    ? `<img src="${escA(t.photo_url)}" alt="">`
+    : '<span class="img-upload-box__icon"><i class="fi fi-rr-camera"></i></span><span class="img-upload-box__hint">Cliquez pour importer — sans photo, ses initiales s\'affichent</span>';
+  document.getElementById('testi-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeTestiModal() {
+  document.getElementById('testi-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleTestiPhoto(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('Image trop grande (max 2 MB)', 'err'); return; }
+  pendingTestiImg = file;
+  const reader = new FileReader();
+  reader.onload = e => { document.getElementById('testi-photo-box').innerHTML = `<img src="${e.target.result}" alt="">`; };
+  reader.readAsDataURL(file);
+}
+
+async function saveTesti() {
+  const name  = document.getElementById('testi-name').value.trim();
+  const quote = document.getElementById('testi-quote').value.trim();
+  if (!name || !quote) { showToast('Le nom et le témoignage sont obligatoires.', 'err'); return; }
+  const btn = document.getElementById('testi-save-btn');
+  btn.textContent = 'Enregistrement…'; btn.disabled = true;
+
+  let photo = document.getElementById('testi-photo-url').value;
+  if (pendingTestiImg) {
+    if (sb) { const up = await uploadImg(pendingTestiImg, 'temoignages'); if (up) photo = up; }
+    else showToast('Photo non envoyée : connectez Supabase pour l\'héberger.', 'err');
+  }
+
+  const id = document.getElementById('testi-id').value;
+  const payload = {
+    name, quote,
+    role:      document.getElementById('testi-role').value.trim(),
+    company:   document.getElementById('testi-company').value.trim(),
+    rating:    parseInt(document.getElementById('testi-rating').value) || 0,
+    status:    document.getElementById('testi-status').value,
+    photo_url: photo,
+    sort_order: id ? (allTesti.find(x => x.id == id)?.sort_order || allTesti.length + 1) : allTesti.length + 1,
+  };
+  try {
+    if (sb) {
+      const r = id ? await sb.from('cabinet_temoignages').update(payload).eq('id', id)
+                   : await sb.from('cabinet_temoignages').insert([payload]);
+      if (r.error) throw r.error;
+    } else {
+      if (id) { const i = allTesti.findIndex(x => x.id == id); if (i >= 0) allTesti[i] = { ...allTesti[i], ...payload }; }
+      else allTesti.push({ id: Date.now(), ...payload });
+      localStorage.setItem('cicad_temoignages', JSON.stringify(allTesti));
+    }
+    closeTestiModal();
+    await loadTesti();
+    showToast('Témoignage enregistré !', 'ok');
+  } catch(e) {
+    showToast('Erreur : ' + e.message, 'err');
+  }
+  btn.textContent = 'Enregistrer'; btn.disabled = false;
+  pendingTestiImg = null;
+}
+
+async function deleteTesti(id) {
+  if (!confirm('Supprimer ce témoignage ?')) return;
+  if (sb) await sb.from('cabinet_temoignages').delete().eq('id', id);
+  else { allTesti = allTesti.filter(x => x.id != id); localStorage.setItem('cicad_temoignages', JSON.stringify(allTesti)); }
+  await loadTesti();
+  showToast('Témoignage supprimé.', 'ok');
+}
+
+/* ════════════ CHIFFRES CLÉS ════════════ */
+var allStats = [];
+
+function defaultStats() {
+  return [
+    { id: 1, value: 6,  suffix: "", label: "Formations professionnelles", status: "published", sort_order: 1 },
+    { id: 2, value: 17, suffix: "", label: "États de la zone OHADA",      status: "published", sort_order: 2 }
+  ];
+}
+
+async function loadStats() {
+  if (sb) {
+    const res = await sb.from('cabinet_stats').select('*').order('sort_order');
+    if (res.error) tableMissing(res.error, 'cabinet_stats');
+    allStats = res.data || [];
+  } else {
+    try { allStats = JSON.parse(localStorage.getItem('cicad_stats') || '[]'); } catch(e) { allStats = []; }
+    if (!allStats.length) allStats = defaultStats();
+  }
+  renderStatsTable();
+}
+
+function renderStatsTable() {
+  document.getElementById('stats-count').textContent = allStats.length + ' chiffre' + (allStats.length > 1 ? 's' : '');
+  const tb = document.getElementById('stats-tbody');
+  if (!allStats.length) {
+    tb.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-state__text">Aucun chiffre enregistré — le site affiche ses chiffres par défaut.</div></div></td></tr>';
+    return;
+  }
+  tb.innerHTML = allStats.map(s => `
+    <tr>
+      <td><span class="price-cell" style="font-size:1.125rem">${escA(s.value)}${escA(s.suffix || '')}</span></td>
+      <td><div class="tbl-name">${escA(s.label)}</div></td>
+      <td><span class="badge-cat ${s.status === 'published' ? 'badge-green' : 'badge-gray'}">${s.status === 'published' ? 'Affiché' : 'Masqué'}</span></td>
+      <td><div class="tbl-actions">
+        <button class="btn-edit" onclick="openStatModal(${s.id})">Modifier</button>
+        <button class="btn-del" onclick="deleteStat(${s.id})">Supprimer</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function openStatModal(id) {
+  const s = id ? allStats.find(x => x.id == id) : null;
+  document.getElementById('stat-modal-title').textContent = id ? 'Modifier le chiffre' : 'Ajouter un chiffre';
+  document.getElementById('stat-id').value     = id || '';
+  document.getElementById('stat-value').value  = s?.value ?? '';
+  document.getElementById('stat-suffix').value = s?.suffix || '';
+  document.getElementById('stat-label').value  = s?.label || '';
+  document.getElementById('stat-status').value = s?.status || 'published';
+  document.getElementById('stat-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeStatModal() {
+  document.getElementById('stat-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function saveStat() {
+  const raw   = document.getElementById('stat-value').value;
+  const label = document.getElementById('stat-label').value.trim();
+  if (raw === '' || isNaN(Number(raw)) || !label) { showToast('Valeur et libellé sont obligatoires.', 'err'); return; }
+  const id = document.getElementById('stat-id').value;
+  const payload = {
+    value:  Number(raw),
+    suffix: document.getElementById('stat-suffix').value,
+    label,
+    status: document.getElementById('stat-status').value,
+    sort_order: id ? (allStats.find(x => x.id == id)?.sort_order || allStats.length + 1) : allStats.length + 1,
+  };
+  try {
+    if (sb) {
+      const r = id ? await sb.from('cabinet_stats').update(payload).eq('id', id)
+                   : await sb.from('cabinet_stats').insert([payload]);
+      if (r.error) throw r.error;
+    } else {
+      if (id) { const i = allStats.findIndex(x => x.id == id); if (i >= 0) allStats[i] = { ...allStats[i], ...payload }; }
+      else allStats.push({ id: Date.now(), ...payload });
+      localStorage.setItem('cicad_stats', JSON.stringify(allStats));
+    }
+    closeStatModal();
+    await loadStats();
+    showToast('Chiffre enregistré !', 'ok');
+  } catch(e) {
+    showToast('Erreur : ' + e.message, 'err');
+  }
+}
+
+async function deleteStat(id) {
+  if (!confirm('Supprimer ce chiffre ?')) return;
+  if (sb) await sb.from('cabinet_stats').delete().eq('id', id);
+  else { allStats = allStats.filter(x => x.id != id); localStorage.setItem('cicad_stats', JSON.stringify(allStats)); }
+  await loadStats();
+  showToast('Chiffre supprimé.', 'ok');
+}
+
+/* ════════════ HELPERS ════════════ */
+function showTab(name, btn) {
+  document.querySelectorAll('.adm-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.adm-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name)?.classList.add('active');
+  btn?.classList.add('active');
+}
+
+function showToast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast' + (type ? ' toast--' + type : '');
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 4500);
+}
+
+function getDefaultOutils() {
+  return []; // aucun SaaS par défaut : ajoutez les vôtres via « + Ajouter un SaaS »
+}
+
+// Init
+checkSession();
+</script>
+</body>
+</html>

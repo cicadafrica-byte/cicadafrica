@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+    <linearGradient id="g1" x1="0.15" y1="0.85" x2="0.85" y2="0.15">
+      <stop offset="0%" stop-color="#0A2342"/>
+      <stop offset="50%" stop-color="#12547A"/>
+      <stop offset="100%" stop-color="#17C9C4"/>
+    </linearGradient>
+  </defs>
+  <!-- Fond blanc arrondi -->
+  <rect width="64" height="64" rx="13" fill="#FFFFFF"/>
+  <!-- "C" du logo CICAD : arc large (environ 300°) -->
+  <!-- Centre: (36, 32), rayon: 22, strokeWidth: 10 -->
+  <!-- Arc de bas à haut sur la gauche -->
+  <path
+    d="M 36 54 A 22 22 0 1 1 36 10"
+    fill="none"
+    stroke="url(#g1)"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <!-- Petit carré/losange décoratif (tiret du logo) -->
+  <rect x="34" y="4" width="6" height="6" rx="1" fill="#17C9C4" transform="rotate(45 37 7)"/>
+</svg>

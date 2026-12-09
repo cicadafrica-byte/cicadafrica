@@ -1,0 +1,64 @@
+/* ═══════════════════════════════════════════
+   CICAD AFRICA — Design Tokens v2.0
+   Ingénierie Comptable — De la donnée à la performance financière
+═══════════════════════════════════════════ */
+:root {
+  --ink:          #0A0F1E;
+  --ink-2:        #131B2E;
+  --ink-3:        #1C2840;
+  --slate:        #2E4063;
+  --blue:         #1A56DB;
+  --blue-light:   #3B7AF8;
+  --blue-subtle:  rgba(26,86,219,.07);
+  --blue-border:  rgba(26,86,219,.16);
+  --green:        #059669;
+  --green-light:  #10B981;
+  --green-subtle: rgba(5,150,105,.07);
+  --green-border: rgba(5,150,105,.18);
+  --red:          #DC2626;
+  --amber:        #D97706;
+  --white:        #FFFFFF;
+  --off-white:    #F7F9FC;
+  --gray-50:      #F8FAFC;
+  --gray-100:     #EEF2F7;
+  --gray-200:     #E2E8F0;
+  --gray-300:     #CBD5E1;
+  --gray-400:     #94A3B8;
+  --gray-500:     #64748B;
+  --gray-600:     #475569;
+  --gray-700:     #374151;
+  --gray-800:     #1E293B;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+  --text-xs:    0.75rem;
+  --text-sm:    0.8125rem;
+  --text-base:  0.9375rem;
+  --text-md:    1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.375rem;
+  --text-2xl:   1.75rem;
+  --text-3xl:   2.25rem;
+  --text-4xl:   3rem;
+  --text-5xl:   3.75rem;
+  --lh-tight:   1.15;
+  --lh-snug:    1.35;
+  --lh-normal:  1.6;
+  --lh-relaxed: 1.8;
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  16px;
+  --r-xl:  22px;
+  --r-2xl: 32px;
+  --shadow-xs: 0 1px 2px rgba(10,15,30,.05);
+  --shadow-sm: 0 2px 8px rgba(10,15,30,.07);
+  --shadow-md: 0 4px 20px rgba(10,15,30,.09);
+  --shadow-lg: 0 8px 40px rgba(10,15,30,.11);
+  --shadow-xl: 0 16px 64px rgba(10,15,30,.13);
+  --ease-out: cubic-bezier(0.16,1,0.3,1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 400ms;
+  --max-w: 1200px;
+  --section-v: 6rem;
+}

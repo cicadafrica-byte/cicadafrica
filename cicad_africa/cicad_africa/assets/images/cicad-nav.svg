@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320"><defs>
+    <linearGradient id="cicadGradDark" x1="70" y1="322" x2="330" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12547A"/>
+      <stop offset="100%" stop-color="#22E0D8"/>
+    </linearGradient>
+  </defs>
+  <!-- Lettre C -->
+  <g transform="translate(10,-10) scale(0.85)">
+    <path d="M 299.6 283.6 A 130 130 0 1 1 299.6 116.4" fill="none" stroke="url(#cicadGradDark)" stroke-width="46" stroke-linecap="round"/>
+    <line x1="299.6" y1="283.6" x2="155.5" y2="322.2" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="155.5" y1="322.2" x2="70" y2="200" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="70" y1="200" x2="155.5" y2="77.8" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="155.5" y1="77.8" x2="299.6" y2="116.4" stroke="#9FDDE0" stroke-width="2" stroke-opacity="0.35"/>
+    <line x1="299.6" y1="116.4" x2="350" y2="60" stroke="#22E0D8" stroke-width="3" stroke-dasharray="4,5"/>
+    <circle cx="299.6" cy="283.6" r="11" fill="#12547A"/>
+    <circle cx="155.5" cy="322.2" r="11" fill="#166B8C"/>
+    <circle cx="70" cy="200" r="12" fill="#1B8A9E"/>
+    <circle cx="155.5" cy="77.8" r="11" fill="#1FC0C4"/>
+    <circle cx="299.6" cy="116.4" r="11" fill="#22E0D8"/>
+    <rect x="343" y="53" width="14" height="14" fill="#22E0D8" transform="rotate(45 350 60)"/>
+  </g>
+  <!-- Texte CICAD AFRICA en blanc -->
+  <text x="400" y="150" font-family="Helvetica Neue, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="1" fill="#FFFFFF">CICAD <tspan font-size="88" font-weight="600" letter-spacing="1" fill="#22E0D8">AFRICA</tspan></text>
+  <line x1="400" y1="185" x2="1150" y2="185" stroke="#3E5C74" stroke-width="1.5"/>
+  <text x="400" y="215" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="500" letter-spacing="2.5" fill="#9FB3C8">CABINET D&#39;INGÉNIERIE COMPTABLE ET D&#39;ANALYSE DES DONNÉES</text>
+  <text x="775" y="255" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-style="italic" font-weight="500" letter-spacing="1" fill="#22E0D8">De la donnée à la performance financière</text>
+</svg>

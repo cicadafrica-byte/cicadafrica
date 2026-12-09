@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CICAD AFRICA — Ingénierie Comptable & Analyse des Données | Cotonou, Bénin</title>
+<meta name="description" content="CICAD AFRICA, cabinet d'ingénierie comptable et d'analyse des données à Cotonou, Bénin. Expertise comptable SYSCOHADA, fiscalité, conseil financier, digitalisation et automatisation pour PME et entreprises africaines.">
+<meta name="keywords" content="cabinet comptable Bénin, expertise comptable OHADA, fiscalité Bénin, analyse financière, digitalisation comptable, automatisation comptable, Excel VBA, SYSCOHADA, conseil financier Bénin">
+<meta name="author" content="CICAD AFRICA">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cicadafrica.com/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cicadafrica.com/">
+<meta property="og:title" content="CICAD AFRICA — Ingénierie Comptable & Analyse des Données">
+<meta property="og:description" content="De la donnée à la performance financière. Cabinet comptable et digital basé à Cotonou, Bénin.">
+<meta property="og:locale" content="fr_FR">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<!-- Fonts -->
+<!-- CSS -->
+<!-- Flaticon Uicons -->
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": "CICAD AFRICA",
+  "description": "Cabinet d'ingénierie comptable et d'analyse des données",
+  "url": "https://cicadafrica.com",
+  "telephone": "+2290153976104",
+  "email": "cicadafrica@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Cotonou",
+    "addressCountry": "BJ"
+  },
+  "areaServed": "Zone OHADA",
+  "serviceType": ["Comptabilité", "Fiscalité", "Conseil financier", "Analyse de données", "Digitalisation"]
+}
+</script>
+<style>
+/* ── LOGOS CICAD AFRICA ── */
+.navbar__logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.navbar-logo-img {
+  height: 46px;
+  width: auto;
+  display: block;
+  max-width: 230px;
+}
+.footer-logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
+  max-width: 280px;
+  opacity: 0.92;
+}
+
+/* Flaticon alignment fix */
+.fi { display:inline-flex;align-items:center;justify-content:center; }
+.icon-wrap .fi { font-size:22px; }
+.service-card__img-icon .fi { font-size:18px; }
+
+/* ── SOLUTIONS SAAS ── */
+.saas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:960px;margin:0 auto}
+.saas-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-xs);transition:all .28s var(--ease-out)}
+.saas-card:hover{box-shadow:var(--shadow-xl);transform:translateY(-4px);border-color:var(--gray-300)}
+.saas-card__img{height:170px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ink-2),var(--ink-3));display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85)}
+.saas-card__img img{width:100%;height:100%;object-fit:cover}
+.saas-card__img .fi{font-size:3.25rem}
+.saas-card__tag{position:absolute;top:.75rem;left:.875rem;font-size:.6875rem;font-weight:700;letter-spacing:.04em;padding:.25rem .75rem;border-radius:20px;background:var(--green);color:#fff}
+.saas-card__tag--soon{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.saas-card__body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.saas-card__cat{font-size:.6875rem;font-weight:700;color:var(--blue);letter-spacing:.05em;margin-bottom:.375rem;text-transform:uppercase}
+.saas-card__name{font-family:var(--font-display);font-size:1.125rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;line-height:1.3}
+.saas-card__desc{font-size:.875rem;color:var(--gray-600);line-height:1.7;margin-bottom:1rem;flex:1}
+.saas-card__feats{list-style:none;margin:0 0 1.25rem;padding:0}
+.saas-card__feat{font-size:.8125rem;color:var(--gray-700);padding:.3rem 0 .3rem 1.25rem;position:relative;border-bottom:1px solid var(--gray-100)}
+.saas-card__feat:last-child{border-bottom:none}
+.saas-card__feat::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700;font-size:.75rem}
+.saas-card__footer{padding:1rem 1.5rem;background:var(--gray-50);border-top:1px solid var(--gray-100);display:flex;justify-content:flex-end}
+.saas-note{text-align:center;margin-top:2.5rem;font-size:.9375rem;color:var(--gray-600)}
+.saas-note a{color:var(--blue);font-weight:600}
+
+.testi-card__avatar{overflow:hidden}
+.testi-card__avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Aller au contenu principal</a>
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<!-- ── WA FAB ── -->
+<a class="wa-fab" href="https://wa.me/2290153976104?text=Bonjour%20CICAD%20AFRICA%2C%20je%20souhaite%20un%20accompagnement%20comptable." target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp">
+  <div class="wa-fab__ring" aria-hidden="true"></div>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-fab__tooltip">Écrire sur WhatsApp</span>
+</a>
+
+<!-- ── BACK TO TOP ── -->
+<button id="back-top" class="back-top" type="button" aria-label="Revenir en haut de la page"><i class="fi fi-rr-arrow-small-up" aria-hidden="true"></i></button>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navigation principale">
+  <div class="navbar__inner">
+    <a class="navbar__logo-link" href="#accueil" aria-label="CICAD AFRICA — Accueil">
+      <img src="assets/images/cicad-nav-compact.svg" alt="CICAD AFRICA" class="navbar-logo-img" width="165" height="44" loading="eager">
+    </a>
+    <div class="navbar__nav" role="menubar">
+      <a class="navbar__link active" href="#accueil" role="menuitem">Accueil</a>
+      <a class="navbar__link" href="#services" role="menuitem">Services</a>
+      <a class="navbar__link" href="#apropos" role="menuitem">À propos</a>
+      <a class="navbar__link" href="#solutions" role="menuitem">Solutions</a>
+      <a class="navbar__link" href="#formations" role="menuitem">Formations</a>
+      <a class="navbar__link" href="#blog" role="menuitem">Ressources</a>
+      <a class="navbar__link" href="#recrutement" role="menuitem">Recrutement</a>
+    </div>
+    <a class="btn btn--green btn--sm navbar__cta" href="#contact">Demander un accompagnement</a>
+    <button class="navbar__toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="menu" aria-label="Menu mobile">
+  <a class="mobile-menu__link" href="#accueil" role="menuitem">Accueil</a>
+  <a class="mobile-menu__link" href="#services" role="menuitem">Services</a>
+  <a class="mobile-menu__link" href="#apropos" role="menuitem">À propos</a>
+  <a class="mobile-menu__link" href="#solutions" role="menuitem">Solutions</a>
+  <a class="mobile-menu__link" href="#formations" role="menuitem">Formations</a>
+  <a class="mobile-menu__link" href="#blog" role="menuitem">Ressources</a>
+  <a class="mobile-menu__link" href="#recrutement" role="menuitem">Recrutement</a>
+  <div class="mobile-menu__sep"></div>
+  <a class="mobile-menu__link" href="admin.html" style="color:rgba(255,255,255,.38);font-size:0.8125rem;display:flex;align-items:center;gap:0.5rem">
+    <i class="fi fi-rr-settings" style="font-size:13px"></i> Administration
+  </a>
+  <div class="mobile-menu__sep"></div>
+  <a class="btn btn--green w-full" href="#contact" style="justify-content:center">Demander un accompagnement</a>
+</div>
+
+<main id="main">
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" id="accueil" aria-label="Accueil">
+  <div class="hero-slideshow" aria-hidden="true" id="hero-slideshow">
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1664575196644-808978af9b1f?w=1600&q=80&auto=format&fit=crop')" role="img"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=80&auto=format&fit=crop')" role="img"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80&auto=format&fit=crop')" role="img"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80&auto=format&fit=crop')" role="img"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&q=80&auto=format&fit=crop')" role="img"></div>
+    <div class="hero-slide-overlay"></div>
+  </div>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="hero-net" id="hero-net" aria-hidden="true"></canvas>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <div class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>Ingénierie comptable · De la donnée à la performance financière</div>
+      <h1 class="hero__title"><span class="wd"><span class="w" style="--i:0">Transformez</span></span> <span class="wd"><span class="w" style="--i:1">vos</span></span> <span class="wd"><span class="w" style="--i:2">données</span></span> <span class="wd"><span class="w" style="--i:3">financières</span></span> <span class="wd"><span class="w" style="--i:4">en</span></span> <span class="wd"><span class="w" style="--i:5"><em>décisions</em></span></span> <span class="wd"><span class="w" style="--i:6"><em>performantes.</em></span></span></h1>
+      <p class="hero__desc">CICAD AFRICA accompagne les entreprises africaines dans leur gestion comptable, fiscale et financière, en s'appuyant sur la data, la digitalisation et l'automatisation pour créer une valeur mesurable.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--green btn--lg" href="#contact" data-magnetic><i class="fi fi-rr-phone-call" aria-hidden="true"></i>Demander un accompagnement</a>
+        <a class="btn btn--outline-white btn--lg" href="#services" data-magnetic>Découvrir nos services</a>
+        <a class="btn-link" href="https://wa.me/2290153976104?text=Bonjour%20CICAD%20AFRICA%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">Prendre rendez-vous <i class="fi fi-rr-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="hero__trust">
+        <div class="hero__trust-item"><i class="fi fi-rr-shield-check" aria-hidden="true"></i><span class="hero__trust-text"><strong>Conformité OHADA</strong>Normes SYSCOHADA</span></div>
+        <div class="hero__trust-item"><i class="fi fi-rr-stats" aria-hidden="true"></i><span class="hero__trust-text"><strong>Approche data-driven</strong>Décisions mesurables</span></div>
+        <div class="hero__trust-item"><i class="fi fi-rr-bolt" aria-hidden="true"></i><span class="hero__trust-text"><strong>Réponse sous 24 h</strong>Devis gratuit</span></div>
+      </div>
+    </div>
+    <div class="hero__visual" id="hero-visual">
+      <div class="dash" id="hero-dash" role="img" aria-label="Exemple de tableau de bord financier, données illustratives">
+        <div class="dash__top">
+          <span class="dash__title"><i class="fi fi-rr-chart-histogram" aria-hidden="true"></i>Tableau de bord financier</span>
+          <span class="dash__tag">Exemple illustratif</span>
+        </div>
+        <div class="dash__kpis">
+          <div class="kpi"><div class="kpi__label">Chiffre d'affaires</div><div class="kpi__value"><span data-count="48.2" data-dec="1">48,2</span><small>M</small></div><div class="kpi__delta">+12,4 % vs N-1</div></div>
+          <div class="kpi"><div class="kpi__label">Marge nette</div><div class="kpi__value"><span data-count="18.7" data-dec="1">18,7</span><small>%</small></div><div class="kpi__delta">+3,1 pts</div></div>
+          <div class="kpi"><div class="kpi__label">Trésorerie nette</div><div class="kpi__value"><span data-count="9.4" data-dec="1">9,4</span><small>M</small></div><div class="kpi__delta">Positive</div></div>
+          <div class="kpi"><div class="kpi__label">BFR</div><div class="kpi__value"><span data-count="32" data-dec="0">32</span><small>jours</small></div><div class="kpi__delta">−8 j optimisés</div></div>
+        </div>
+        <svg class="dash__chart" id="hero-chart" viewBox="0 0 400 110" aria-hidden="true"></svg>
+        <div class="dash__foot"><span>Exercice en cours · SYSCOHADA</span><span class="dash__legend"><i></i>Chiffre d'affaires</span></div>
+      </div>
+      <div class="float float--a"><i class="fi fi-rr-shield-check" aria-hidden="true"></i><span><b>Conforme SYSCOHADA</b>Référentiel OHADA</span></div>
+      <div class="float float--b"><i class="fi fi-rr-bolt" aria-hidden="true"></i><span><b>Reporting automatisé</b>Excel · VBA · Power BI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar" id="stats-section" role="region" aria-label="Chiffres clés CICAD AFRICA">
+  <div class="stats-bar__inner" id="stats-grid">
+    <div class="stats-bar__item">
+      <div class="stats-bar__value stats-bar__value--blue" data-counter data-target="6">6</div>
+      <div class="stats-bar__label">Formations professionnelles</div>
+    </div>
+    <div class="stats-bar__item">
+      <div class="stats-bar__value stats-bar__value--green" data-counter data-target="17">17</div>
+      <div class="stats-bar__label">États de la zone OHADA</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee" aria-hidden="true"><div class="marquee__track" id="ticker-track"><span>Comptabilité SYSCOHADA</span><span>Fiscalité Bénin</span><span>Analyse des données</span><span>Digitalisation comptable</span><span>Automatisation Excel/VBA</span><span>Conseil financier</span><span>Formation professionnelle</span><span>Solutions SaaS</span><span>Recrutement</span></div></div>
+
+<!-- ══════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════ -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-intro section-intro--center reveal">
+      <div class="section-label">Nos expertises</div>
+      <h2 class="heading-1" id="services-title" style="margin-bottom:1.1rem">Huit expertises au service<br>de <em>votre performance</em></h2>
+      <p class="lead">Un même cabinet pour couvrir vos besoins comptables, fiscaux, financiers et digitaux. Cliquez sur une expertise pour en découvrir le détail.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card reveal d1">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">01</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-book-alt"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Comptabilité</h3>
+          <p class="svc-card__desc">Tenue et révision, états financiers SYSCOHADA, rapprochements et clôtures mensuelles et annuelles.</p>
+          <button type="button" class="svc-card__cta" data-svc="comptabilite" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Comptabilité</span></button>
+        </div>
+      </article>
+      <article class="svc-card reveal d2">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">02</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-calculator"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Fiscalité</h3>
+          <p class="svc-card__desc">Déclarations TVA, IS, IR et CNSS, optimisation légale et assistance lors des contrôles.</p>
+          <button type="button" class="svc-card__cta" data-svc="fiscalite" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Fiscalité</span></button>
+        </div>
+      </article>
+      <article class="svc-card reveal d3">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">03</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-chart-histogram"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Finance & contrôle de gestion</h3>
+          <p class="svc-card__desc">Diagnostic financier, budgets, prévisions de trésorerie et indicateurs de pilotage.</p>
+          <button type="button" class="svc-card__cta" data-svc="finance" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Finance & contrôle de gestion</span></button>
+        </div>
+      </article>
+      <article class="svc-card reveal d4">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">04</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-stats"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Analyse des données</h3>
+          <p class="svc-card__desc">Tableaux de bord, KPI, reporting automatisé, Power BI et analyse avancée sous Excel.</p>
+          <button type="button" class="svc-card__cta" data-svc="data" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Analyse des données</span></button>
+        </div>
+      </article>
+      <article class="svc-card reveal d1">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">05</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-smartphone"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Digitalisation</h3>
+          <p class="svc-card__desc">Dématérialisation des processus et transformation digitale des fonctions comptables et financières.</p>
+          <button type="button" class="svc-card__cta" data-svc="digitalisation" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Digitalisation</span></button>
+        </div>
+      </article>
+      <article class="svc-card reveal d2">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">06</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-settings"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Automatisation</h3>
+          <p class="svc-card__desc">Excel/VBA, macros et workflows : moins de tâches répétitives, moins d'erreurs.</p>
+          <button type="button" class="svc-card__cta" data-svc="automatisation" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Automatisation</span></button>
+        </div>
+      </article>
+      <article class="svc-card reveal d3">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">07</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-code-branch"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Développement d'outils de gestion</h3>
+          <p class="svc-card__desc">Applications Excel/VBA, tableaux de bord et plateformes SaaS conçus pour votre activité.</p>
+          <button type="button" class="svc-card__cta" data-svc="outils" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Développement d'outils de gestion</span></button>
+        </div>
+      </article>
+      <article class="svc-card reveal d4">
+        <div class="svc-card__media"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="svc-card__num">08</span></div>
+        <div class="svc-card__icon" aria-hidden="true"><i class="fi fi-rr-graduation-cap"></i></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Formation professionnelle</h3>
+          <p class="svc-card__desc">Comptabilité SYSCOHADA, fiscalité, Excel avancé, analyse financière et digitalisation.</p>
+          <button type="button" class="svc-card__cta" data-svc="formation" aria-haspopup="dialog">En savoir plus <i class="fi fi-rr-arrow-right" aria-hidden="true"></i><span class="sr-only"> sur Formation professionnelle</span></button>
+        </div>
+      </article>
+    </div>
+    <p class="svc-note reveal">Vous ne savez pas par où commencer ? <a href="#contact">Obtenir un diagnostic →</a></p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     POURQUOI CICAD AFRICA
+══════════════════════════════════════════ -->
+<section class="section section--dark" id="apropos" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-intro reveal">
+      <div class="section-label section-label--light">Pourquoi nous choisir</div>
+      <h2 class="heading-1" id="why-title" style="color:var(--white);margin-bottom:1rem">Plus qu'un cabinet :<br>un <em>partenaire de performance</em></h2>
+      <p class="lead lead--light">Nous combinons rigueur comptable, expertise fiscale et maîtrise technologique pour transformer votre gestion financière en levier de croissance.</p>
+    </div>
+    <div class="grid-4" style="margin-top:3rem">
+      <div class="why-card reveal d1">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(26,86,219,.15);color:var(--blue-light)">
+          <i class="fi fi-rr-shield-check" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Expertise confirmée</div>
+          <div class="why-card__desc">Maîtrise des normes SYSCOHADA, de la fiscalité béninoise et des pratiques comptables de la zone OHADA.</div>
+        </div>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(5,150,105,.15);color:var(--green-light)">
+          <i class="fi fi-rr-chart-line-up" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Approche data-driven</div>
+          <div class="why-card__desc">Vos données financières transformées en indicateurs de pilotage pour des décisions éclairées et mesurables.</div>
+        </div>
+      </div>
+      <div class="why-card reveal d3">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(26,86,219,.15);color:var(--blue-light)">
+          <i class="fi fi-rr-laptop" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Solutions digitales</div>
+          <div class="why-card__desc">Outils Excel/VBA, automatisation des tâches répétitives et digitalisation de vos processus comptables et financiers.</div>
+        </div>
+      </div>
+      <div class="why-card reveal d4">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(5,150,105,.15);color:var(--green-light)">
+          <i class="fi fi-rr-users" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Accompagnement personnalisé</div>
+          <div class="why-card__desc">Un suivi sur mesure adapté à votre secteur, votre taille et vos objectifs de croissance.</div>
+        </div>
+      </div>
+      <div class="why-card reveal d5">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(26,86,219,.15);color:var(--blue-light)">
+          <i class="fi fi-rr-lock" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Confidentialité des données</div>
+          <div class="why-card__desc">Secret professionnel rigoureux, traitement sécurisé de vos informations comptables et financières.</div>
+        </div>
+      </div>
+      <div class="why-card reveal d6">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(5,150,105,.15);color:var(--green-light)">
+          <i class="fi fi-rr-trophy" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Orienté résultats</div>
+          <div class="why-card__desc">Nos interventions sont mesurées par leur impact concret : gain de temps, réduction des coûts, amélioration des marges.</div>
+        </div>
+      </div>
+      <div class="why-card reveal d7">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(26,86,219,.15);color:var(--blue-light)">
+          <i class="fi fi-rr-globe" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Ancrage africain</div>
+          <div class="why-card__desc">Compréhension profonde des réalités économiques, réglementaires et culturelles des entreprises africaines.</div>
+        </div>
+      </div>
+      <div class="why-card reveal d8">
+        <div class="icon-wrap icon-wrap--dark" style="background:rgba(5,150,105,.15);color:var(--green-light)">
+          <i class="fi fi-rr-lightbulb-on" style="font-size:20px;line-height:1"></i>
+        </div>
+        <div>
+          <div class="why-card__title">Innovation continue</div>
+          <div class="why-card__desc">Veille technologique permanente pour proposer les méthodes et outils les plus efficaces à nos clients.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NOTRE APPROCHE — PROCESSUS
+══════════════════════════════════════════ -->
+<section class="section section--alt" id="methode" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-intro section-intro--center reveal">
+      <div class="section-label">Notre approche</div>
+      <h2 class="heading-1" id="process-title" style="margin-bottom:1.1rem">Une méthode structurée<br>pour des <em>résultats durables</em></h2>
+      <p class="lead">Chaque mission suit cinq étapes éprouvées, qui garantissent qualité, transparence et efficacité.</p>
+    </div>
+    <div class="tl-wrap" id="tl">
+      <div class="tl__fill" aria-hidden="true"></div>
+      <ol class="tl">
+        <li class="tl__step"><span class="tl__num">01</span><h3 class="tl__title">Analyse</h3><p class="tl__desc">Audit de votre situation comptable, fiscale et financière. Identification des enjeux et des priorités.</p></li>
+        <li class="tl__step"><span class="tl__num">02</span><h3 class="tl__title">Diagnostic</h3><p class="tl__desc">Évaluation des écarts, des risques et des opportunités d'amélioration. Rapport de diagnostic détaillé.</p></li>
+        <li class="tl__step"><span class="tl__num">03</span><h3 class="tl__title">Conception</h3><p class="tl__desc">Élaboration de la solution adaptée : plan d'action, outils, processus et livrables définis.</p></li>
+        <li class="tl__step"><span class="tl__num">04</span><h3 class="tl__title">Mise en œuvre</h3><p class="tl__desc">Déploiement opérationnel avec accompagnement et formation de vos équipes si nécessaire.</p></li>
+        <li class="tl__step"><span class="tl__num">05</span><h3 class="tl__title">Suivi & optimisation</h3><p class="tl__desc">Mesure des résultats, ajustements continus et reporting régulier pour maximiser la valeur créée.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DATA & PERFORMANCE
+══════════════════════════════════════════ -->
+<section class="section section--ink2" id="data" aria-labelledby="data-title">
+  <div class="container">
+    <div class="data-grid">
+      <div class="reveal-left">
+        <div class="section-label section-label--green">La data au service de la performance</div>
+        <h2 class="heading-1" id="data-title" style="margin-bottom:1.2rem">Transformez vos chiffres en <em>décisions</em></h2>
+        <p class="lead lead--light" style="margin-bottom:1.8rem">Excel avancé, Power BI, automatisation : nous structurons vos données financières pour que chaque indicateur éclaire une décision, de la marge à la trésorerie.</p>
+        <ul class="checks">
+          <li><i class="fi fi-rr-check" aria-hidden="true"></i>Tableaux de bord financiers interactifs, mis à jour automatiquement</li>
+          <li><i class="fi fi-rr-check" aria-hidden="true"></i>Analyse de la rentabilité, des charges et des marges</li>
+          <li><i class="fi fi-rr-check" aria-hidden="true"></i>Prévisions de trésorerie, suivi des créances, des dettes et du BFR</li>
+          <li><i class="fi fi-rr-check" aria-hidden="true"></i>Reporting automatisé et indicateurs de performance clés</li>
+        </ul>
+        <ul class="tags" aria-label="Outils et méthodes"><li>Excel avancé</li><li>Power BI</li><li>Tableaux de bord</li><li>Automatisation</li><li>Analyse financière</li><li>Indicateurs de performance</li></ul>
+        <a class="btn btn--green btn--lg" href="#contact" data-magnetic>Obtenir un diagnostic financier</a>
+      </div>
+      <div class="reveal-right">
+        <div class="viz" id="viz">
+          <div class="viz__head">
+            <div><div class="viz__label" id="viz-label">Chiffre d'affaires</div><div class="viz__value" id="viz-value">—</div><div class="viz__delta up" id="viz-delta"></div></div>
+            <span class="dash__tag">Données illustratives</span>
+          </div>
+          <div class="viz__chart" id="viz-chart"><svg id="viz-svg" viewBox="0 0 640 250" role="img" aria-label="Courbe d'évolution sur douze mois (données illustratives)"></svg><div class="viz__tip" id="viz-tip"></div></div>
+          <div class="viz__months" aria-hidden="true"><span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Juin</span><span>Juil</span><span>Août</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Déc</span></div>
+          <div class="viz__tiles" role="tablist" aria-label="Indicateurs">
+          <button class="tile" type="button" role="tab" aria-selected="false" data-k="ca"><div class="tile__label">Chiffre d'affaires</div><div class="tile__val">—</div><svg class="tile__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+          <button class="tile" type="button" role="tab" aria-selected="false" data-k="marge"><div class="tile__label">Marge nette</div><div class="tile__val">—</div><svg class="tile__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+          <button class="tile" type="button" role="tab" aria-selected="false" data-k="tre"><div class="tile__label">Trésorerie</div><div class="tile__val">—</div><svg class="tile__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+          <button class="tile" type="button" role="tab" aria-selected="false" data-k="charges"><div class="tile__label">Charges / CA</div><div class="tile__val">—</div><svg class="tile__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+          <button class="tile" type="button" role="tab" aria-selected="false" data-k="creances"><div class="tile__label">Délai clients</div><div class="tile__val">—</div><svg class="tile__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+          <button class="tile" type="button" role="tab" aria-selected="false" data-k="bfr"><div class="tile__label">BFR</div><div class="tile__val">—</div><svg class="tile__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+          </div>
+          <p class="viz__note">Touchez la courbe · choisissez un indicateur · exemple de ce que nous construisons pour vous</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DIGITALISATION & AUTOMATISATION
+══════════════════════════════════════════ -->
+<section class="section" id="digital" aria-labelledby="digital-title">
+  <div class="container">
+    <div class="section-intro section-intro--center reveal">
+      <div class="section-label section-label--green">Digitalisation &amp; automatisation</div>
+      <h2 class="heading-1" id="digital-title" style="margin-bottom:1.1rem">Libérez vos équipes des tâches<br><em>à faible valeur ajoutée</em></h2>
+      <p class="lead">Nous automatisons vos processus répétitifs et digitalisons vos flux comptables, pour que vos collaborateurs se concentrent sur l'analyse et la décision.</p>
+    </div>
+    <div class="pipe reveal" role="img" aria-label="Exemple de chaîne automatisée : sources, contrôles, consolidation, tableaux de bord, reporting">
+      <div class="pipe__node" style="--i:0"><i class="fi fi-rr-database" aria-hidden="true"></i><b>Sources</b><span>Comptabilité, banque, Excel</span></div>
+      <div class="pipe__node" style="--i:1"><i class="fi fi-rr-shield-check" aria-hidden="true"></i><b>Contrôles</b><span>Cohérence et écarts détectés</span></div>
+      <div class="pipe__node" style="--i:2"><i class="fi fi-rr-layers" aria-hidden="true"></i><b>Consolidation</b><span>Données centralisées</span></div>
+      <div class="pipe__node" style="--i:3"><i class="fi fi-rr-dashboard" aria-hidden="true"></i><b>Tableaux de bord</b><span>Indicateurs à jour</span></div>
+      <div class="pipe__node" style="--i:4"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i><b>Reporting</b><span>Diffusé automatiquement</span></div>
+    </div>
+    <div class="grid-3">
+      <div class="feat reveal d1"><div class="feat__icon" aria-hidden="true"><i class="fi fi-rr-terminal"></i></div><h3>Automatisation Excel/VBA</h3><p>Macros intelligentes, formulaires, boutons d'action et génération automatique de rapports PDF.</p></div>
+      <div class="feat reveal d2"><div class="feat__icon" aria-hidden="true"><i class="fi fi-rr-dashboard"></i></div><h3>Tableaux de bord dynamiques</h3><p>Dashboards alimentés par vos données, actualisés automatiquement, avec KPI et alertes.</p></div>
+      <div class="feat reveal d3"><div class="feat__icon" aria-hidden="true"><i class="fi fi-rr-file-chart-line"></i></div><h3>Reporting automatisé</h3><p>Rapports de gestion, bulletins de paie et états financiers produits en un clic.</p></div>
+      <div class="feat reveal d1"><div class="feat__icon" aria-hidden="true"><i class="fi fi-rr-database"></i></div><h3>Centralisation des données</h3><p>Consolidation de vos données comptables et de gestion dans un outil structuré et sécurisé.</p></div>
+      <div class="feat reveal d2"><div class="feat__icon" aria-hidden="true"><i class="fi fi-rr-cloud-upload"></i></div><h3>Dématérialisation</h3><p>Numérisation et classement de vos pièces comptables pour un accès immédiat.</p></div>
+      <div class="feat reveal d3"><div class="feat__icon" aria-hidden="true"><i class="fi fi-rr-shield-check"></i></div><h3>Sécurisation des données</h3><p>Droits d'accès, sauvegardes automatiques et contrôle des modifications dans vos outils.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NOS SOLUTIONS
+══════════════════════════════════════════ -->
+<section class="section section--alt" id="solutions" aria-labelledby="solutions-title">
+  <div class="container">
+    <div class="section-intro section-intro--center reveal">
+      <div class="section-label">Solutions SaaS</div>
+      <h2 class="heading-1" id="solutions-title" style="margin-bottom:1rem">Des plateformes en ligne<br>conçues par <em>CICAD AFRICA</em></h2>
+      <p class="lead">Des applications web de gestion développées par le cabinet pour simplifier le quotidien des entreprises et des organisations africaines.</p>
+    </div>
+    <div class="saas-grid" id="saas-grid">
+      <div class="dyn-loading"><div class="dyn-spinner"></div><p>Chargement…</p></div>
+    </div>
+    <p class="saas-note reveal">Vous avez un besoin spécifique ? Nous développons aussi des solutions sur mesure.
+      <a href="#contact">Parlons de votre projet →</a></p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FORMATIONS (dynamique depuis Supabase)
+══════════════════════════════════════════ -->
+<section class="section section--dark" id="formations" aria-labelledby="formations-title">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label section-label--light">Formation professionnelle</div>
+      <h2 class="heading-1" id="formations-title" style="color:var(--white);margin-bottom:1rem">
+        Montez en compétences avec <em>CICAD AFRICA</em>
+      </h2>
+      <p class="lead lead--light" style="margin:0 auto">Des formations pratiques dispensées par des praticiens. Présentiel à Cotonou ou en ligne sur toute l'Afrique francophone.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:3rem" id="formations-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(255,255,255,.4)">
+        <div style="width:28px;height:28px;border:2px solid rgba(255,255,255,.15);border-top-color:rgba(255,255,255,.7);border-radius:50%;animation:sol-spin .8s linear infinite;margin:0 auto 1rem"></div>
+        <p>Chargement des formations…</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" class="reveal">
+      <a class="btn btn--outline-white btn--lg" href="#contact">Demander le programme complet</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TÉMOIGNAGES
+══════════════════════════════════════════ -->
+<section class="section section--alt" id="temoignages" aria-labelledby="testi-title" hidden>
+  <div class="container">
+    <div class="section-intro section-intro--center reveal">
+      <div class="section-label">Témoignages</div>
+      <h2 class="heading-1" id="testi-title" style="margin-bottom:1rem">Ce que disent nos clients</h2>
+      <p class="lead">Les retours des entreprises et organisations que nous accompagnons.</p>
+    </div>
+    <div class="grid-3" id="testi-grid" style="margin-top:3rem"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     RESSOURCES / BLOG
+══════════════════════════════════════════ -->
+<section class="section" id="blog" aria-labelledby="blog-title">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem">
+      <div class="reveal">
+        <div class="section-label">Ressources & Blog</div>
+        <h2 class="heading-1" id="blog-title">Expertise partagée,<br><em>valeur transmise</em></h2>
+      </div>
+      <a class="btn btn--outline btn--sm reveal" href="#contact">Tous les articles →</a>
+    </div>
+    <div class="grid-3">
+      <article class="blog-card reveal d1">
+        <div class="blog-card__img" style="background:linear-gradient(135deg,#0A2342,#1A3A5C);display:flex;align-items:center;justify-content:center">
+      <i class="fi fi-rr-book-open-reader" style="font-size:3.5rem;color:rgba(255,255,255,.85)"></i>
+    </div>
+        <div class="blog-card__body">
+          <div class="blog-card__cat">Comptabilité OHADA</div>
+          <h3 class="blog-card__title">Les états financiers SYSCOHADA révisé : guide complet pour les PME</h3>
+          <p class="blog-card__excerpt">Bilan, compte de résultat, TAFIRE, tableau des flux : comprendre et maîtriser les états financiers exigés par le référentiel OHADA.</p>
+          <div class="blog-card__meta">
+            <span>15 janv. 2025</span>
+            <span>•</span>
+            <span>8 min de lecture</span>
+          </div>
+        </div>
+      </article>
+      <article class="blog-card reveal d2">
+        <div class="blog-card__img" style="background:linear-gradient(135deg,#0A2010,#0F3020);display:flex;align-items:center;justify-content:center">
+      <i class="fi fi-rr-chart-histogram" style="font-size:3.5rem;color:rgba(255,255,255,.85)"></i>
+    </div>
+        <div class="blog-card__body">
+          <div class="blog-card__cat">Excel & Data</div>
+          <h3 class="blog-card__title">5 tableaux de bord Excel indispensables pour piloter votre trésorerie</h3>
+          <p class="blog-card__excerpt">Découvrez comment construire des outils de suivi de trésorerie simples, efficaces et automatisés sous Excel, même sans notions de VBA.</p>
+          <div class="blog-card__meta">
+            <span>8 janv. 2025</span>
+            <span>•</span>
+            <span>12 min de lecture</span>
+          </div>
+        </div>
+      </article>
+      <article class="blog-card reveal d3">
+        <div class="blog-card__img" style="background:linear-gradient(135deg,#0A1830,#102050);display:flex;align-items:center;justify-content:center">
+      <i class="fi fi-rr-balance-scale-left" style="font-size:3.5rem;color:rgba(255,255,255,.85)"></i>
+    </div>
+        <div class="blog-card__body">
+          <div class="blog-card__cat">Fiscalité</div>
+          <h3 class="blog-card__title">Déclarations fiscales au Bénin : calendrier 2025 et obligations des entreprises</h3>
+          <p class="blog-card__excerpt">Calendrier des échéances fiscales, obligations déclaratives TVA, IS, IR et charges sociales — tout ce que les entreprises béninoises doivent savoir.</p>
+          <div class="blog-card__meta">
+            <span>2 janv. 2025</span>
+            <span>•</span>
+            <span>6 min de lecture</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     RECRUTEMENT — Placement en entreprises
+══════════════════════════════════════════ -->
+<section class="section" id="recrutement" aria-labelledby="recru-title">
+  <div class="container">
+    <div class="grid-2" style="gap:5rem;align-items:center">
+      <!-- Gauche : texte -->
+      <div class="reveal-left">
+        <div class="section-label section-label--green">Recrutement & Placement</div>
+        <h2 class="heading-1" id="recru-title" style="margin-bottom:1rem">
+          Nous recrutons pour<br><em>vos entreprises</em>
+        </h2>
+        <p style="font-size:var(--text-md);color:var(--gray-600);line-height:var(--lh-relaxed);margin-bottom:2rem">
+          CICAD AFRICA accompagne les entreprises dans l'identification, la sélection et le placement de profils comptables, financiers et administratifs qualifiés. Nous vous aidons à trouver le bon talent au bon moment.
+        </p>
+        <!-- Avantages -->
+        <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem">
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:var(--blue-subtle);border:1px solid var(--blue-border);border-radius:var(--r-md)">
+            <div class="icon-wrap icon-wrap--blue" style="flex-shrink:0"><i class="fi fi-rr-user-check" style="font-size:20px;line-height:1"></i></div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--ink);margin-bottom:0.25rem">Profils pré-sélectionnés</div>
+              <div style="font-size:var(--text-sm);color:var(--gray-600);line-height:var(--lh-relaxed)">Chaque candidat est évalué sur ses compétences techniques, sa maîtrise SYSCOHADA et son adéquation au poste.</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:var(--green-subtle);border:1px solid var(--green-border);border-radius:var(--r-md)">
+            <div class="icon-wrap" style="background:var(--green-subtle);color:var(--green);flex-shrink:0"><i class="fi fi-rr-briefcase" style="font-size:20px;line-height:1"></i></div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--ink);margin-bottom:0.25rem">Postes couverts</div>
+              <div style="font-size:var(--text-sm);color:var(--gray-600);line-height:var(--lh-relaxed)">Comptables, assistants comptables, contrôleurs de gestion, responsables financiers, auditeurs, gestionnaires de paie.</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:var(--blue-subtle);border:1px solid var(--blue-border);border-radius:var(--r-md)">
+            <div class="icon-wrap icon-wrap--blue" style="flex-shrink:0"><i class="fi fi-rr-clock" style="font-size:20px;line-height:1"></i></div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--ink);margin-bottom:0.25rem">Délai rapide</div>
+              <div style="font-size:var(--text-sm);color:var(--gray-600);line-height:var(--lh-relaxed)">Proposition de candidats qualifiés sous 48 à 72 heures selon le profil recherché.</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a class="btn btn--primary btn--lg" href="#contact">
+            <i class="fi fi-rr-user-add btn-icon" style="font-size:15px;line-height:1;display:flex;align-items:center"></i>
+            Déposer un besoin en recrutement
+          </a>
+          <a class="btn btn--outline btn--lg" href="https://wa.me/2290153976104?text=Bonjour%20CICAD%20AFRICA%2C%20j%27ai%20un%20besoin%20en%20recrutement." target="_blank" rel="noopener">
+            <i class="fi fi-rr-comment btn-icon" style="font-size:15px;line-height:1;display:flex;align-items:center"></i>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Droite : cartes profils -->
+      <div class="reveal-right">
+        <div style="background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-xl);padding:1.75rem">
+          <div style="font-size:var(--text-sm);font-weight:600;color:rgba(255,255,255,.5);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between">
+            <span>Profils disponibles</span>
+            <span style="font-size:var(--text-xs);color:var(--green-light)">● Actif</span>
+          </div>
+          <!-- Profil cards -->
+          <div style="display:flex;flex-direction:column;gap:0.875rem">
+            <div style="background:var(--ink-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-lg);padding:1.125rem;display:flex;align-items:center;gap:1rem">
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#5A8CF8);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;color:#fff;flex-shrink:0">AC</div>
+              <div style="flex:1">
+                <div style="font-size:var(--text-sm);font-weight:700;color:var(--white);margin-bottom:.2rem">Assistant Comptable</div>
+                <div style="font-size:var(--text-xs);color:rgba(255,255,255,.42)">SYSCOHADA · Déclarations fiscales · Excel</div>
+              </div>
+              <span style="font-size:.625rem;font-weight:700;padding:.2rem .625rem;border-radius:20px;background:var(--green-subtle);color:var(--green-light);border:1px solid var(--green-border);white-space:nowrap">Disponible</span>
+            </div>
+            <div style="background:var(--ink-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-lg);padding:1.125rem;display:flex;align-items:center;gap:1rem">
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green),#6EE7B7);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;color:#fff;flex-shrink:0">CF</div>
+              <div style="flex:1">
+                <div style="font-size:var(--text-sm);font-weight:700;color:var(--white);margin-bottom:.2rem">Contrôleur de Gestion</div>
+                <div style="font-size:var(--text-xs);color:rgba(255,255,255,.42)">Analyse financière · Tableaux de bord · Excel VBA</div>
+              </div>
+              <span style="font-size:.625rem;font-weight:700;padding:.2rem .625rem;border-radius:20px;background:var(--green-subtle);color:var(--green-light);border:1px solid var(--green-border);white-space:nowrap">Disponible</span>
+            </div>
+            <div style="background:var(--ink-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-lg);padding:1.125rem;display:flex;align-items:center;gap:1rem">
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#C4B5FD);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;color:#fff;flex-shrink:0">RF</div>
+              <div style="flex:1">
+                <div style="font-size:var(--text-sm);font-weight:700;color:var(--white);margin-bottom:.2rem">Responsable Financier</div>
+                <div style="font-size:var(--text-xs);color:rgba(255,255,255,.42)">Finance · Audit · Conseil · OHADA</div>
+              </div>
+              <span style="font-size:.625rem;font-weight:700;padding:.2rem .625rem;border-radius:20px;background:rgba(245,158,11,.1);color:#FCD34D;border:1px solid rgba(245,158,11,.2);white-space:nowrap">Sur demande</span>
+            </div>
+            <div style="background:var(--ink-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-lg);padding:1.125rem;display:flex;align-items:center;gap:1rem">
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#EC4899,#F9A8D4);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;color:#fff;flex-shrink:0">GP</div>
+              <div style="flex:1">
+                <div style="font-size:var(--text-sm);font-weight:700;color:var(--white);margin-bottom:.2rem">Gestionnaire de Paie</div>
+                <div style="font-size:var(--text-xs);color:rgba(255,255,255,.42)">CNSS · Bulletins de paie · IPTS</div>
+              </div>
+              <span style="font-size:.625rem;font-weight:700;padding:.2rem .625rem;border-radius:20px;background:var(--green-subtle);color:var(--green-light);border:1px solid var(--green-border);white-space:nowrap">Disponible</span>
+            </div>
+          </div>
+          <!-- Bottom note -->
+          <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.07);font-size:var(--text-xs);color:rgba(255,255,255,.35);text-align:center">
+            Profils illustratifs — Contactez-nous pour une sélection sur mesure
+          </div>
+        </div>
+        <!-- Stat mini -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1rem">
+          <div style="background:var(--blue-subtle);border:1px solid var(--blue-border);border-radius:var(--r-lg);padding:1rem;text-align:center">
+            <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--blue)">48h</div>
+            <div style="font-size:var(--text-xs);color:var(--gray-500);margin-top:.25rem">Délai moyen</div>
+          </div>
+          <div style="background:var(--green-subtle);border:1px solid var(--green-border);border-radius:var(--r-lg);padding:1rem;text-align:center">
+            <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--green)">100%</div>
+            <div style="font-size:var(--text-xs);color:var(--gray-500);margin-top:.25rem">Profils qualifiés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Appel à l'action">
+  <div class="container">
+    <div class="cta-banner__inner reveal">
+      <h2 class="cta-banner__title">Parlons de votre <em>projet</em></h2>
+      <p class="cta-banner__sub">Obtenez un diagnostic gratuit de votre situation comptable et financière. Réponse sous 24 heures.</p>
+      <div class="cta-banner__btns">
+        <a class="btn btn--outline-white btn--lg" href="https://wa.me/2290153976104?text=Bonjour%20CICAD%20AFRICA%2C%20je%20souhaite%20un%20diagnostic%20gratuit." target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn--outline-white btn--lg" href="mailto:cicadafrica@gmail.com"><i class="fi fi-rr-envelope" style="font-size:14px;margin-right:5px;vertical-align:middle"></i>cicadafrica@gmail.com</a>
+        <a class="btn" href="#contact" style="background:rgba(255,255,255,.15);color:white;border:1.5px solid rgba(255,255,255,.3)">Formulaire de contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- INFO -->
+      <div class="contact-info reveal-left">
+        <div class="section-label">Contactez-nous</div>
+        <h2 class="contact-info__title" id="contact-title">Engageons la <em>conversation</em></h2>
+        <p class="contact-info__desc">Décrivez-nous votre besoin. Nous vous répondons sous 24 heures avec une proposition adaptée à votre situation.</p>
+        <div class="contact-item">
+          <div class="contact-item__icon" aria-hidden="true"><i class="fi fi-rr-phone-call" style="font-size:1.125rem;color:var(--blue)"></i></div>
+          <div>
+            <div class="contact-item__label">Téléphone & WhatsApp</div>
+            <div class="contact-item__value"><a href="tel:+2290153976104">+229 01 53 97 61 04</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon" aria-hidden="true"><i class="fi fi-rr-envelope" style="font-size:1.125rem;color:var(--blue)"></i></div>
+          <div>
+            <div class="contact-item__label">Email professionnel</div>
+            <div class="contact-item__value"><a href="mailto:cicadafrica@gmail.com">cicadafrica@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon" aria-hidden="true"><i class="fi fi-rr-marker" style="font-size:1.125rem;color:var(--blue)"></i></div>
+          <div>
+            <div class="contact-item__label">Localisation</div>
+            <div class="contact-item__value">Abomey-Calavi Alédjo<br>Cotonou, République du Bénin</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon" aria-hidden="true"><i class="fi fi-rr-clock" style="font-size:1.125rem;color:var(--blue)"></i></div>
+          <div>
+            <div class="contact-item__label">Disponibilité</div>
+            <div class="contact-item__value">Lun – Sam : 8h00 – 19h00<br>WhatsApp : 7j/7</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item__icon" aria-hidden="true"><i class="fi fi-rr-globe" style="font-size:1.125rem;color:var(--blue)"></i></div>
+          <div>
+            <div class="contact-item__label">Zone de couverture</div>
+            <div class="contact-item__value">Bénin & 17 États OHADA<br>Afrique francophone</div>
+          </div>
+        </div>
+        <div class="social-links" aria-label="Réseaux sociaux">
+          <a class="social-link" href="https://www.facebook.com/profile.php?id=100063715099614" target="_blank" rel="noopener noreferrer" aria-label="Facebook CICAD AFRICA" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/in/franck-fohounhedo-43079929b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Fohounhedo Franck" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a class="social-link" href="https://wa.me/2290153976104" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp CICAD AFRICA" title="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- FORM -->
+      <div class="contact-form reveal-right">
+        <h3 class="contact-form__title">Envoyez votre demande</h3>
+        <p class="contact-form__desc">Tous les champs marqués d'un * sont obligatoires.</p>
+        <form id="contact-form" novalidate aria-label="Formulaire de contact">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="c-name">Nom complet *</label>
+              <input class="form-control" type="text" id="c-name" name="name" placeholder="Votre nom" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-company">Entreprise / Organisation</label>
+              <input class="form-control" type="text" id="c-company" name="company" placeholder="Nom de votre structure" autocomplete="organization">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email professionnel *</label>
+              <input class="form-control" type="email" id="c-email" name="email" placeholder="votre@email.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-phone">Téléphone</label>
+              <input class="form-control" type="tel" id="c-phone" name="phone" placeholder="+229 XX XX XX XX" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-service">Service recherché</label>
+            <select class="form-control" id="c-service" name="service">
+              <option value="">Sélectionnez un service</option>
+              <option>Comptabilité & Expertise comptable</option>
+              <option>Fiscalité & Conformité</option>
+              <option>Finance & Contrôle de gestion</option>
+              <option>Analyse des données</option>
+              <option>Digitalisation & Automatisation</option>
+              <option>Développement d'outils de gestion</option>
+              <option>Formation professionnelle</option>
+              <option>Accompagnement global</option>
+              <option>Recrutement & Placement</option>
+              <option>Autre demande</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="c-message">Message *</label>
+            <textarea class="form-control" id="c-message" name="message" placeholder="Décrivez votre besoin, votre contexte et vos objectifs..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" aria-label="Envoyer la demande">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Envoyer ma demande
+          </button>
+          <p style="font-size:var(--text-xs);color:var(--gray-400);margin-top:0.875rem;text-align:center">
+            Message envoyé directement à <strong>cicadafrica@gmail.com</strong>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo" aria-label="Pied de page CICAD AFRICA">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="#accueil" aria-label="CICAD AFRICA">
+          <img src="assets/images/cicad-footer.svg" alt="CICAD AFRICA" class="footer-logo-img" loading="lazy">
+        </a>
+        <p class="footer__brand-desc">Cabinet d'ingénierie comptable et d'analyse des données. Comptabilité, fiscalité, finance, digitalisation et formation pour les entreprises africaines.</p>
+        <p style="font-size:var(--text-xs);color:rgba(255,255,255,.22);margin-top:1rem;font-style:italic">Ingénierie Comptable — De la donnée à la performance financière</p>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Services</h4>
+        <ul class="footer__links">
+          <li><a class="footer__link" href="#services">Comptabilité</a></li>
+          <li><a class="footer__link" href="#services">Fiscalité</a></li>
+          <li><a class="footer__link" href="#services">Finance & Contrôle</a></li>
+          <li><a class="footer__link" href="#data">Analyse des données</a></li>
+          <li><a class="footer__link" href="#digital">Digitalisation</a></li>
+          <li><a class="footer__link" href="#digital">Automatisation</a></li>
+          <li><a class="footer__link" href="#recrutement">Recrutement</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Solutions & Formations</h4>
+        <ul class="footer__links">
+          <li><a class="footer__link" href="#solutions">Solutions SaaS</a></li>
+          <li><a class="footer__link" href="#formations">Excel Avancé & VBA</a></li>
+          <li><a class="footer__link" href="#formations">Comptabilité SYSCOHADA</a></li>
+          <li><a class="footer__link" href="#formations">Fiscalité pratique</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Contact</h4>
+        <ul class="footer__links">
+          <li><a class="footer__link" href="tel:+2290153976104">+229 01 53 97 61 04</a></li>
+          <li><a class="footer__link" href="mailto:cicadafrica@gmail.com">cicadafrica@gmail.com</a></li>
+          <li><span class="footer__link">Cotonou, Bénin</span></li>
+          <li><span class="footer__link">Zone OHADA · 17 États</span></li>
+          <li><a class="footer__link" href="https://www.facebook.com/profile.php?id=61594416212984" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a class="footer__link" href="https://www.linkedin.com/in/franck-fohounhedo-43079929b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025–2026 <strong>CICAD AFRICA</strong>. Tous droits réservés.</p>
+      <div class="footer__legal">
+        <a href="#contact">Mentions légales</a>
+        <a href="#contact">Confidentialité</a>
+        <a href="#contact">CGV</a>
+        <a href="admin.html" style="color:rgba(255,255,255,.18);transition:color .15s" onmouseover="this.style.color='rgba(255,255,255,.55)'" onmouseout="this.style.color='rgba(255,255,255,.18)'">⚙ Admin</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__mega" aria-hidden="true">CICAD AFRICA</div>
+</footer>
+
+<!-- EmailJS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="assets/js/main.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+@keyframes sol-spin{to{transform:rotate(360deg)}}
+/* ── FILTER BUTTONS ── */
+.sol-filter-btn{
+  padding:.5rem 1.125rem;border-radius:20px;
+  border:1.5px solid var(--gray-300);background:var(--white);
+  color:var(--gray-600);font-size:.8125rem;font-weight:600;
+  cursor:pointer;font-family:var(--font-body);transition:all .15s;
+}
+.sol-filter-btn:hover{border-color:var(--blue);color:var(--blue)}
+.sol-filter-btn.active{background:var(--blue);color:var(--white);border-color:var(--blue)}
+/* ── SOLUTION CARD ── */
+.sol-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-xs);transition:all .28s var(--ease-out)}
+.sol-card:hover{box-shadow:var(--shadow-xl);transform:translateY(-4px);border-color:var(--gray-300)}
+.sol-card__img{height:156px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ink-2),var(--ink-3));display:flex;align-items:center;justify-content:center}
+.sol-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.sol-card:hover .sol-card__img img{transform:scale(1.05)}
+.sol-card__emoji{font-size:2.75rem}
+.sol-card__badge{position:absolute;top:.75rem;right:.75rem;font-size:.6875rem;font-weight:700;padding:.25rem .625rem;border-radius:20px}
+.sol-card__badge--cat{background:var(--blue);color:#fff}
+.sol-card__badge--new{background:#FCD34D;color:var(--ink)}
+.sol-card__badge--free{background:var(--green);color:#fff}
+.sol-card__body{padding:1.25rem;flex:1;display:flex;flex-direction:column}
+.sol-card__cat{font-size:.6875rem;font-weight:700;color:var(--blue);letter-spacing:.05em;margin-bottom:.375rem}
+.sol-card__name{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;line-height:1.3}
+.sol-card__desc{font-size:.8125rem;color:var(--gray-600);line-height:1.7;margin-bottom:1rem;flex:1}
+.sol-card__feats{list-style:none;margin-bottom:1.125rem}
+.sol-card__feat{font-size:.8125rem;color:var(--gray-700);padding:.25rem 0 .25rem 1.125rem;position:relative;border-bottom:1px solid var(--gray-100)}
+.sol-card__feat:last-child{border-bottom:none}
+.sol-card__feat::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700;font-size:.75rem}
+.sol-card__footer{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1.25rem;background:var(--gray-50);border-top:1px solid var(--gray-100)}
+.sol-card__price{font-family:var(--font-display);font-size:1.125rem;font-weight:800;color:var(--ink)}
+.sol-card__price--free{color:var(--green)}
+/* ── FORMATION CARD ── */
+.form-dyn-card{background:var(--ink-3);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;transition:all .28s var(--ease-out)}
+.form-dyn-card:hover{border-color:rgba(26,86,219,.4);transform:translateY(-3px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.form-dyn-card__img{height:156px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--ink-2),var(--slate))}
+.form-dyn-card__img img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .3s,transform .4s}
+.form-dyn-card:hover .form-dyn-card__img img{opacity:.9;transform:scale(1.04)}
+.form-dyn-card__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,15,30,.75),transparent)}
+.form-dyn-card__level{position:absolute;top:.75rem;left:.875rem;font-size:.6875rem;font-weight:700;letter-spacing:.04em;padding:.25rem .75rem;border-radius:20px}
+.lv-deb{background:rgba(5,150,105,.2);color:#6EE7B7}
+.lv-int{background:rgba(26,86,219,.2);color:#93C5FD}
+.lv-adv{background:rgba(217,119,6,.2);color:#FCD34D}
+.form-dyn-card__body{padding:1.25rem;flex:1;display:flex;flex-direction:column}
+.form-dyn-card__dur{font-size:.6875rem;color:rgba(255,255,255,.38);margin-bottom:.5rem}
+.form-dyn-card__name{font-family:var(--font-display);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.3}
+.form-dyn-card__desc{font-size:.8125rem;color:rgba(255,255,255,.52);line-height:1.7;margin-bottom:1rem;flex:1}
+.form-dyn-card__obj{font-size:.8rem;color:rgba(255,255,255,.45);padding:.2rem 0 .2rem 1rem;position:relative}
+.form-dyn-card__obj::before{content:"›";position:absolute;left:0;color:var(--green-light)}
+.form-dyn-card__footer{padding:.875rem 1.25rem;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:flex-end}
+/* loading spinner inline */
+.dyn-loading{text-align:center;padding:3rem;color:var(--gray-400);grid-column:1/-1}
+.dyn-loading-dark{color:rgba(255,255,255,.35)}
+.dyn-spinner{width:28px;height:28px;border:2px solid currentColor;border-top-color:var(--blue);border-radius:50%;animation:sol-spin .8s linear infinite;margin:0 auto 1rem;opacity:.5}
+</style>
+<script>
+/* ═══════════════════════════════════════════════════
+   CICAD AFRICA — Données et fonctions dynamiques
+   NE PAS entourer dans une IIFE pour garder la portée globale
+═══════════════════════════════════════════════════ */
+
+/* CONFIG SUPABASE */
+var SB_URL = 'https://npiqozxpggclaxwbskth';
+var SB_KEY = 'sb_publishable_zf1nOzG0wOyM1uSlMMRlsg_8dEoWQk1';
+
+/* ═══ SOLUTIONS SAAS DU CABINET ═══
+   Pour ajouter un SaaS : dupliquer un objet de la liste ci-dessous (ou utiliser admin.html).
+   - link   : URL de ton SaaS (ex: https://mon-saas.netlify.app) — le bouton apparaît dès qu'il est renseigné
+   - status : "live" (en ligne) | "soon" (bientôt disponible) | "draft" (masqué)
+   - image_url : capture d'écran (optionnel) ; icon : classe Flaticon si pas d'image */
+var SAAS_LIST = JSON.parse('[{"id": 1, "name": "Votre prochain SaaS", "cat": "Gestion en ligne", "description": "Emplacement réservé : la plateforme sera présentée ici dès sa mise en ligne.", "features": [], "link": "", "image_url": "", "icon": "fi-rr-cloud", "status": "soon"}]');
+
+/* Formations CICAD AFRICA — données fixes du cabinet
+   JAMAIS connecté à la table formation du portfolio (parcours personnel) */
+var CICAD_FORMATIONS = JSON.parse('[{"id": 1, "name": "Excel Avancé & Automatisation VBA", "level": "Débutant → Avancé", "duration": "40 heures", "description": "Maîtrisez Excel de A à Z : formules avancées, TCD, macros et développement VBA pour automatiser vos processus comptables et financiers.", "objectives": ["Formules matricielles et fonctions avancées", "Tableaux croisés dynamiques et Power Query", "Développement de macros et UserForms VBA", "Création de tableaux de bord interactifs"]}, {"id": 2, "name": "Comptabilité SYSCOHADA Pratique", "level": "Intermédiaire", "duration": "32 heures", "description": "Formation complète en comptabilité générale conforme aux normes SYSCOHADA révisé : saisie, états financiers et clôture annuelle.", "objectives": ["Plan comptable SYSCOHADA révisé", "Saisie, journaux et grand livre", "Bilan, compte de résultat et TAFIRE", "Clôture et révision comptable"]}, {"id": 3, "name": "Fiscalité Pratique au Bénin", "level": "Intermédiaire", "duration": "24 heures", "description": "Maîtrisez les obligations fiscales béninoises : TVA, IS, IR, charges sociales et déclarations e-services DGI Bénin.", "objectives": ["Régimes fiscaux et obligations déclaratives", "TVA, IS, IR et retenues à la source", "Charges sociales CNSS et IPTS", "Déclarations via e-services DGI"]}, {"id": 4, "name": "Analyse Financière & Tableaux de bord", "level": "Avancé", "duration": "28 heures", "description": "Transformez vos données comptables en indicateurs de pilotage, ratios financiers et tableaux de bord.", "objectives": ["Analyse des ratios de performance", "Diagnostic financier complet", "Tableaux de bord Excel dynamiques", "Prévisions de trésorerie et BFR"]}, {"id": 5, "name": "Digitalisation & Automatisation Comptable", "level": "Intermédiaire", "duration": "20 heures", "description": "Automatisez vos tâches répétitives et digitalisez vos flux comptables avec des outils de gestion adaptés.", "objectives": ["Automatisation des reportings Excel", "Génération automatique de PDF", "Digitalisation des processus comptables", "Déploiement d’outils de gestion VBA"]}, {"id": 6, "name": "Sage 100 Comptabilité", "level": "Débutant → Avancé", "duration": "36 heures", "description": "Formation complète sur Sage 100 : paramétrage, saisie, traitements périodiques, états légaux et clôture.", "objectives": ["Paramétrage et plan comptable", "Saisie et traitements comptables", "États légaux et tableaux de bord", "Clôture et révision sous Sage"]}]');
+
+/* Images Unsplash pour formations */
+var FORM_IMGS = {
+  excel:        'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80&auto=format&fit=crop',
+  comptabilite: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80&auto=format&fit=crop',
+  fiscalite:    'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80&auto=format&fit=crop',
+  finance:      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80&auto=format&fit=crop',
+  digital:      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80&auto=format&fit=crop',
+  sage:         'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80&auto=format&fit=crop',
+  defaut:       'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80&auto=format&fit=crop'
+};
+
+function getFormImg(name) {
+  var n = (name || '').toLowerCase();
+  if (n.indexOf('excel') >= 0 || n.indexOf('vba') >= 0)       return FORM_IMGS.excel;
+  if (n.indexOf('compt') >= 0 || n.indexOf('syscohada') >= 0)  return FORM_IMGS.comptabilite;
+  if (n.indexOf('fisc') >= 0)                                   return FORM_IMGS.fiscalite;
+  if (n.indexOf('financ') >= 0 || n.indexOf('analyse') >= 0)   return FORM_IMGS.finance;
+  if (n.indexOf('digit') >= 0 || n.indexOf('auto') >= 0)       return FORM_IMGS.digital;
+  if (n.indexOf('sage') >= 0)                                   return FORM_IMGS.sage;
+  return FORM_IMGS.defaut;
+}
+
+function getLvClass(level) {
+  var l = (level || '').toLowerCase();
+  if (l.indexOf('déb') >= 0 || l.indexOf('deb') >= 0) return 'lv-deb';
+  if (l.indexOf('avancé') >= 0 || l.indexOf('adv') >= 0) return 'lv-adv';
+  return 'lv-int';
+}
+
+/* ─── SAAS ─────────────────────────────────── */
+var allSaas = [];
+
+function renderSaas() {
+  var grid = document.getElementById('saas-grid');
+  if (!grid) return;
+  var list = allSaas.filter(function(s) { return s.status === 'live' || s.status === 'soon'; });
+  if (!list.length) {
+    grid.innerHTML = '<div class="dyn-loading"><p>Nos solutions SaaS arrivent bientôt.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(s, i) {
+    var soon  = s.status === 'soon' || !s.link;
+    var feats = Array.isArray(s.features) ? s.features : (s.features ? JSON.parse(s.features) : []);
+    var visual = s.image_url
+      ? '<img src="' + s.image_url + '" alt="' + (s.name || '') + '" loading="lazy">'
+      : '<i class="fi ' + (s.icon || 'fi-rr-cloud') + '"></i>';
+    var tag = soon
+      ? '<span class="saas-card__tag saas-card__tag--soon">Bientôt disponible</span>'
+      : '<span class="saas-card__tag">En ligne</span>';
+    var featsHtml = feats.length
+      ? '<ul class="saas-card__feats">' + feats.slice(0, 4).map(function(f) {
+          return '<li class="saas-card__feat">' + f + '</li>';
+        }).join('') + '</ul>'
+      : '';
+    var action = soon
+      ? '<a class="btn btn--outline btn--sm" href="#contact">Être informé du lancement</a>'
+      : '<a class="btn btn--primary btn--sm" href="' + s.link + '" target="_blank" rel="noopener">Accéder à la plateforme →</a>';
+    return '<article class="saas-card reveal d' + (i % 3 + 1) + '">'
+      + '<div class="saas-card__img">' + visual + tag + '</div>'
+      + '<div class="saas-card__body">'
+      + '<div class="saas-card__cat">' + (s.cat || 'SaaS') + '</div>'
+      + '<h3 class="saas-card__name">' + (s.name || '') + '</h3>'
+      + '<p class="saas-card__desc">' + (s.description || '') + '</p>'
+      + featsHtml
+      + '</div>'
+      + '<div class="saas-card__footer">' + action + '</div></article>';
+  }).join('');
+  if (window._revealObs) {
+    grid.querySelectorAll('.reveal').forEach(function(el) { window._revealObs.observe(el); });
+  }
+}
+
+/* ─── FORMATIONS ─────────────────────────────── */
+function renderFormations(list) {
+  var grid = document.getElementById('formations-grid');
+  if (!grid) {
+    console.warn('[CICAD] formations-grid introuvable');
+    return;
+  }
+
+  /* Toujours utiliser CICAD_FORMATIONS — données fixes du cabinet */
+  var formations = (list && list.length) ? list : CICAD_FORMATIONS;
+
+  if (!formations || formations.length === 0) {
+    grid.innerHTML = '<div class="dyn-loading dyn-loading-dark"><p>Aucune formation disponible.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = formations.map(function(f, i) {
+    var img    = getFormImg(f.name || '');
+    var lvCls  = getLvClass(f.level || '');
+    var objs   = Array.isArray(f.objectives) ? f.objectives : [];
+    var objsHtml = objs.slice(0, 3).map(function(o) {
+      return '<div class="form-dyn-card__obj">' + o + '</div>';
+    }).join('');
+
+    return '<article class="form-dyn-card reveal d' + (i % 3 + 1) + '">'
+      + '<div class="form-dyn-card__img">'
+      + '<img src="' + img + '" alt="' + (f.name || '') + '" loading="lazy">'
+      + '<div class="form-dyn-card__overlay"></div>'
+      + (f.level ? '<span class="form-dyn-card__level ' + lvCls + '">' + f.level + '</span>' : '')
+      + '</div>'
+      + '<div class="form-dyn-card__body">'
+      + (f.duration ? '<div class="form-dyn-card__dur">⏱ ' + f.duration + '</div>' : '')
+      + '<h3 class="form-dyn-card__name">' + (f.name || '') + '</h3>'
+      + '<p class="form-dyn-card__desc">' + (f.description || '') + '</p>'
+      + objsHtml
+      + '</div>'
+      + '<div class="form-dyn-card__footer">'
+      + '<a class="btn btn--outline-white btn--sm" href="#contact">Demander le programme</a>'
+      + '</div></article>';
+  }).join('');
+
+  if (window._revealObs) {
+    grid.querySelectorAll('.reveal').forEach(function(el) {
+      window._revealObs.observe(el);
+    });
+  }
+}
+
+/* ─── CHIFFRES CLÉS & TÉMOIGNAGES (gérés depuis l'admin) ─── */
+function escH(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+/* Chiffres affichés tant qu'aucun chiffre n'est enregistré dans l'admin */
+var DEFAULT_STATS = [
+  { value: 6,  suffix: "", label: "Formations professionnelles" },
+  { value: 17, suffix: "", label: "États de la zone OHADA" }
+];
+
+function renderStats(list) {
+  var wrap = document.getElementById('stats-grid');
+  if (!wrap) return;
+  var items = (list && list.length) ? list : DEFAULT_STATS;
+  wrap.innerHTML = items.map(function(s, i) {
+    var cls = i % 3 === 0 ? ' stats-bar__value--blue' : (i % 3 === 1 ? ' stats-bar__value--green' : '');
+    var val = Number(s.value) || 0;
+    var suf = s.suffix || '';
+    return '<div class="stats-bar__item">'
+      + '<div class="stats-bar__value' + cls + '" data-counter data-target="' + val + '" data-suffix="' + escH(suf) + '">' + val + escH(suf) + '</div>'
+      + '<div class="stats-bar__label">' + escH(s.label) + '</div></div>';
+  }).join('');
+  if (window.observeCounters) window.observeCounters(wrap);
+}
+
+function renderTestimonials(list) {
+  var sec  = document.getElementById('temoignages');
+  var grid = document.getElementById('testi-grid');
+  if (!sec || !grid) return;
+  if (!list || !list.length) { sec.hidden = true; return; }
+  grid.innerHTML = list.map(function(t, i) {
+    var name = t.name || '';
+    var ini  = name.split(' ').filter(Boolean).slice(0, 2).map(function(w) { return w.charAt(0).toUpperCase(); }).join('');
+    var rating = Number(t.rating) || 0;
+    var stars = rating > 0 ? '<div class="testi-card__stars" aria-label="' + rating + ' étoiles sur 5">' + new Array(rating + 1).join('★') + '</div>' : '';
+    var avatar = t.photo_url
+      ? '<div class="testi-card__avatar"><img src="' + escH(t.photo_url) + '" alt="" loading="lazy"></div>'
+      : '<div class="testi-card__avatar" aria-hidden="true">' + escH(ini) + '</div>';
+    var role = [t.role, t.company].filter(Boolean).map(escH).join(' · ');
+    return '<div class="testi-card reveal d' + (i % 3 + 1) + '">' + stars
+      + '<div class="testi-card__quote">« ' + escH(t.quote) + ' »</div>'
+      + '<div class="testi-card__author">' + avatar
+      + '<div><div class="testi-card__name">' + escH(name) + '</div><div class="testi-card__role">' + role + '</div></div></div></div>';
+  }).join('');
+  sec.hidden = false;
+  if (window._revealObs) grid.querySelectorAll('.reveal').forEach(function(el) { window._revealObs.observe(el); });
+}
+
+/* ─── INIT ─────────────────────────────────── */
+function initDynamicSections() {
+  /* 1. Formations — données fixes du cabinet, aucune dépendance réseau */
+  renderFormations();
+
+  /* 2. SaaS — table Supabase "saas" si configurée, sinon liste locale SAAS_LIST */
+  var sb = null;
+  try {
+    if (SB_URL !== 'https://npiqozxpggclaxwbskth' && typeof supabase !== 'undefined') {
+      sb = supabase.createClient(SB_URL, SB_KEY);
+    }
+  } catch(e) { /* Supabase indisponible */ }
+
+  renderStats();
+  renderTestimonials([]);
+
+  allSaas = SAAS_LIST;
+  renderSaas();
+
+  if (sb) {
+    /* Formations du cabinet : table "cabinet_formations" (jamais la table "formation" du portfolio) */
+    sb.from('cabinet_formations').select('*').eq('status', 'published').order('sort_order')
+      .then(function(res) {
+        if (res.data && res.data.length) { renderFormations(res.data); }
+      })
+      .catch(function() { /* on garde les formations par défaut déjà affichées */ });
+
+    /* Chiffres clés et témoignages : tables "cabinet_stats" et "cabinet_temoignages" */
+    sb.from('cabinet_stats').select('*').eq('status', 'published').order('sort_order')
+      .then(function(res) { if (res.data && res.data.length) renderStats(res.data); })
+      .catch(function() { /* on garde les chiffres par défaut */ });
+    sb.from('cabinet_temoignages').select('*').eq('status', 'published').order('sort_order')
+      .then(function(res) { renderTestimonials(res.data || []); })
+      .catch(function() { /* section masquée */ });
+
+    sb.from('saas').select('*').neq('status', 'draft').order('sort_order')
+      .then(function(res) {
+        if (res.data && res.data.length) { allSaas = res.data; renderSaas(); }
+      })
+      .catch(function() { /* on garde SAAS_LIST */ });
+  }
+}
+
+/* Scroll reveal observer partagé */
+window._revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      window._revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+/* Lancement : le script est en bas de page donc le DOM est déjà prêt */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initDynamicSections);
+} else {
+  initDynamicSections();
+}
+</script>
+
+<!-- ══════════ FICHE DÉTAILLÉE D'UNE EXPERTISE ══════════ -->
+<dialog class="svc" id="svc-dialog" aria-labelledby="svc-title">
+  <div class="svc__panel">
+    <header class="svc__head">
+      <img id="svc-img" alt="" decoding="async">
+      <button class="svc__close" type="button" id="svc-close" aria-label="Fermer la fiche"><i class="fi fi-rr-cross-small" aria-hidden="true"></i></button>
+      <div class="svc__head-in">
+        <span class="svc__ic" id="svc-ic" aria-hidden="true"></span>
+        <div><div class="svc__kicker" id="svc-kicker"></div><h2 class="svc__title" id="svc-title"></h2></div>
+      </div>
+    </header>
+    <div class="svc__scroll" id="svc-scroll">
+      <p class="svc__intro" id="svc-intro"></p>
+      <h3 class="svc__h">Ce que nous faisons</h3>
+      <ul class="svc__list" id="svc-actions"></ul>
+      <h3 class="svc__h">Ce que vous obtenez</h3>
+      <ul class="svc__list svc__out" id="svc-outcomes"></ul>
+      <h3 class="svc__h">Pour qui ?</h3>
+      <ul class="svc__tags" id="svc-audience"></ul>
+      <div class="svc__links">
+        <a class="svc__more" id="svc-more" href="#contact"></a>
+        <a class="svc__wa" id="svc-wa" href="#" target="_blank" rel="noopener"><i class="fi fi-rr-comment" aria-hidden="true"></i> Échanger sur WhatsApp</a>
+      </div>
+    </div>
+    <footer class="svc__foot">
+      <button class="svc__step" id="svc-prev" type="button" aria-label="Expertise précédente"><i class="fi fi-rr-angle-small-left" aria-hidden="true"></i></button>
+      <span class="svc__count" id="svc-count" aria-live="polite"></span>
+      <button class="svc__step" id="svc-next" type="button" aria-label="Expertise suivante"><i class="fi fi-rr-angle-small-right" aria-hidden="true"></i></button>
+      <a class="btn btn--primary" id="svc-cta" href="#contact"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i>Demander un devis</a>
+    </footer>
+  </div>
+</dialog>
+
+<script src="assets/js/premium.js"></script>
+<script src="assets/js/services.js"></script>
+</body>
+</html>
